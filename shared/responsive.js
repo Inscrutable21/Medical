@@ -131,10 +131,40 @@
     });
   }
 
+  function initResponsiveTables() {
+    document.querySelectorAll('.table-wrap table').forEach(function (table) {
+      var ths = Array.prototype.slice.call(table.querySelectorAll('thead th'));
+      if (!ths.length) return;
+      var labels = ths.map(function (th) {
+        return th.textContent.replace(/\s+/g, ' ').trim();
+      });
+
+      function applyLabels() {
+        table.querySelectorAll('tbody tr').forEach(function (tr) {
+          Array.prototype.slice.call(tr.children).forEach(function (td, i) {
+            if (td.hasAttribute('colspan')) return;
+            if (labels[i] && td.getAttribute('data-label') !== labels[i]) {
+              td.setAttribute('data-label', labels[i]);
+            }
+          });
+        });
+      }
+
+      applyLabels();
+
+      var tbody = table.querySelector('tbody');
+      if (tbody && typeof MutationObserver !== 'undefined') {
+        var obs = new MutationObserver(applyLabels);
+        obs.observe(tbody, { childList: true });
+      }
+    });
+  }
+
   function initAll() {
     initMobileNav();
     initMobileCredentialTabs();
     initMobileStackingCards();
+    initResponsiveTables();
   }
 
   if (document.readyState === 'loading') {
