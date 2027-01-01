@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunwaves PharmaSite UP — UP FSDA Healthcare Compliance Portals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: auto; }
+    body {
+      font-family: 'DM Sans', Arial, sans-serif;
+      color: #333;
+      background: #ffffff;
+      overflow-x: clip;
+      line-height: 1.5;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* 1. Top Announcement Bar (#FFC700) */
+    .uppersection {
+      background-color: #ffc700;
+      min-height: 54px;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .uppersection h5 {
+      text-align: center;
+      font-weight: 500;
+      font-size: clamp(0.88rem, 2vw, 1.15rem);
+      color: #111;
+      line-height: 1.45;
+      word-spacing: 1px;
+    }
+    .uppersection span {
+      color: #000;
+      background: #fff;
+      border-radius: 8px;
+      padding: 4px 12px;
+      display: inline-block;
+      margin: 0 4px;
+      font-weight: 600;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    /* 2. Minimal Sticky White Navbar */
+    .navbar {
+      height: 80px;
+      background: #ffffff;
+      display: flex;
+      width: 100%;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 48px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .brand-text {
+      font-size: 1.42rem;
+      font-weight: 700;
+      color: #111;
+      letter-spacing: -0.4px;
+    }
+    .links {
+      display: flex;
+      gap: clamp(1.2rem, 2.2vw, 2.6rem);
+      align-items: center;
+    }
+    .links a {
+      text-decoration: none;
+      color: #1a1a1a;
+      font-weight: 500;
+      font-size: 1rem;
+      transition: color 0.2s ease;
+    }
+    .links a:hover { color: #b07e00; }
+
+    /* 3. Full-Bleed Warm Amber Hero with 2 Side-by-Side Glass Cards */
+    .hero-section {
+      position: relative;
+      width: 100%;
+      min-height: 700px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      background: #221b10;
+    }
+    .bg-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.38) 65%, rgba(0, 0, 0, 0.12) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .hero-section::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-color: #ffc700;
+      opacity: 0.34;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .hero-overlay {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 64px 72px;
+    }
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      max-width: 780px;
+    }
+    .hero-heading {
+      font-size: clamp(2.4rem, 4.4vw, 4rem);
+      font-weight: 400;
+      color: #ffffff;
+      letter-spacing: -2px;
+      line-height: 1.08;
+    }
+    .hero-subtext {
+      font-size: 1.06rem;
+      font-weight: 400;
+      color: rgba(255,255,255,0.92);
+      line-height: 1.65;
+      max-width: 680px;
+    }
+    .hero-cards {
+      display: flex;
+      gap: 18px;
+      margin-top: 10px;
+    }
+    .hero-card {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid #ffc700;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 12px;
+      padding: 22px 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 200px;
+    }
+    .hero-card h3 {
+      font-size: 1.42rem;
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.25;
+    }
+    .hero-card p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.88);
+      line-height: 1.5;
+      flex: 1;
+    }
+    .btn-primary {
+      display: inline-block;
+      padding: 11px 22px;
+      background: #ffc700;
+      color: #000;
+      font-size: 0.92rem;
+      font-weight: 700;
+      border-radius: 50px;
+      text-decoration: none;
+      text-align: center;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { background: #e6b200; transform: translateY(-1px); }
+    .btn-outline {
+      display: inline-block;
+      padding: 10px 22px;
+      background: transparent;
+      color: #fff;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border-radius: 50px;
+      border: 1.8px solid rgba(255,255,255,0.75);
+      text-decoration: none;
+      text-align: center;
+      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    }
+    .btn-outline:hover { border-color: #ffc700; color: #ffc700; transform: translateY(-1px); }
+
+    /* 4. Airy Highlighted Statement Section (#1a1a1a + #FFDD66 Marker Pills) */
+    .scroll-fill-section {
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 108px 48px 96px;
+    }
+    .sfs-content {
+      max-width: 880px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 52px;
+    }
+    .sfs-text {
+      font-size: clamp(1.9rem, 3.8vw, 2.9rem);
+      font-weight: 400;
+      line-height: 1.62;
+      color: #1a1a1a;
+      text-align: center;
+      letter-spacing: -0.64px;
+    }
+    .sfs-mark {
+      background: #ffdd66;
+      color: #1a1a1a;
+      border-radius: 10px;
+      padding: 2px 14px 6px;
+      margin: 0 3px;
+      display: inline;
+      box-shadow: 0 3px 0 rgba(0,0,0,0.08);
+    }
+    .sfs-badges {
+      display: flex;
+      gap: 48px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      border-top: 1.5px solid rgba(26, 26, 26, 0.12);
+      padding-top: 36px;
+      width: 100%;
+    }
+    .sfs-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #1a1a1a;
+    }
+    .sfs-badge strong { display: block; font-size: 0.92rem; font-weight: 700; }
+    .sfs-badge span { display: block; font-size: 0.74rem; color: rgba(26, 26, 26, 0.58); }
+
+    /* 5. Stacking Pastel Cards — "What We Offer" */
+    .sc-section {
+      background: #ffffff;
+      padding: 40px 32px 64px;
+    }
+    .sc-header {
+      max-width: 820px;
+      margin: 0 auto 54px;
+      text-align: center;
+    }
+    .sc-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #1a1a1a;
+      background: rgba(26, 26, 26, 0.06);
+      border: 1px solid rgba(26, 26, 26, 0.12);
+      border-radius: 999px;
+      padding: 6px 18px;
+      display: inline-block;
+      margin-bottom: 16px;
+    }
+    .sc-title {
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 800;
+      color: #1a1a1a;
+      letter-spacing: -1.2px;
+      line-height: 1.15;
+    }
+    .sc-subtitle {
+      font-size: 1.08rem;
+      color: rgba(26, 26, 26, 0.65);
+      max-width: 580px;
+      margin: 14px auto 0;
+    }
+    .sc-cards {
+      list-style: none;
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      gap: 32px;
+    }
+    .sc-card {
+      position: sticky;
+      top: 96px;
+    }
+    .sc-card:nth-child(2) { top: 114px; }
+    .sc-card:nth-child(3) { top: 132px; }
+    .sc-card:nth-child(4) { top: 150px; }
+
+    .sc-card__content {
+      min-height: 440px;
+      border-radius: 28px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      background: var(--card-bg);
+      border: 1px solid rgba(0,0,0,0.06);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.07);
+    }
+    .sc-card--1 { --card-bg: #f0f8ff; --tag: #0b5ed7; --tag-bg: rgba(11,94,215,0.08); --tag-bd: rgba(11,94,215,0.2); }
+    .sc-card--2 { --card-bg: #fff3ed; --tag: #d65b00; --tag-bg: rgba(214,91,0,0.08); --tag-bd: rgba(214,91,0,0.2); }
+    .sc-card--3 { --card-bg: #fffaeb; --tag: #b07e00; --tag-bg: rgba(176, 126, 0,0.08); --tag-bd: rgba(176, 126, 0,0.2); }
+    .sc-card--4 { --card-bg: #fff0fa; --tag: #b8007a; --tag-bg: rgba(184,0,122,0.08); --tag-bd: rgba(184,0,122,0.2); }
+
+    .sc-card__text { display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 44px 48px; }
+    .sc-card__tag {
+      align-self: flex-start;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--tag);
+      background: var(--tag-bg);
+      border: 1px solid var(--tag-bd);
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+    }
+    .sc-card__title {
+      font-size: clamp(1.9rem, 3vw, 2.7rem);
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.15;
+      letter-spacing: -1.1px;
+      margin-bottom: 18px;
+    }
+    .sc-card__title span { color: var(--tag); }
+    .sc-card__desc { font-size: 1.04rem; line-height: 1.65; color: #334155; max-width: 470px; margin-bottom: 0;
+    }
+    .sc-card__actions { margin-top: 10px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .sc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #fff;
+      background: var(--tag);
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+      transition: transform 0.2s, opacity 0.2s;
+    }
+    .sc-link:hover { transform: translateY(-2px); opacity: 0.92; }
+    .sc-link--sec {
+      background: #fff;
+      color: #0f172a;
+      border: 1px solid rgba(0,0,0,0.08);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .sc-card__visual {
+      padding: 24px 24px 24px 0;
+      display: flex;
+    }
+    .sc-visual-box {
+      width: 100%;
+      border-radius: 24px;
+      background: #ebe3d5;
+      border: 1px solid rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 28px;
+      text-align: center;
+    }
+
+    /* 6. Mission Box (#F0ECE4 outer + #FFFAEB cream inner card) */
+    .mission-section {
+      background: #f0ece4;
+      padding: 56px 32px;
+    }
+    /* Floating Ambient Orbs inside Mission Card (exact Sunwaves keyframes) */
+    @keyframes orbDrift1 {
+      0% { transform: translate(0, 0) scale(1); opacity: 0.55; }
+      33% { transform: translate(30px, -20px) scale(1.15); opacity: 0.7; }
+      66% { transform: translate(-20px, 15px) scale(0.9); opacity: 0.45; }
+      100% { transform: translate(0, 0) scale(1); opacity: 0.55; }
+    }
+    @keyframes orbDrift2 {
+      0% { transform: translate(0, 0) scale(1); opacity: 0.4; }
+      40% { transform: translate(-25px, 18px) scale(1.2); opacity: 0.6; }
+      80% { transform: translate(18px, -12px) scale(0.85); opacity: 0.35; }
+      100% { transform: translate(0, 0) scale(1); opacity: 0.4; }
+    }
+    @keyframes orbDrift3 {
+      0% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+      50% { transform: translate(15px, 25px) scale(1.1); opacity: 0.5; }
+      100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+    }
+    .mission-box {
+      max-width: 1240px;
+      margin: 0 auto;
+      background: #fffaeb;
+      border-radius: 28px;
+      border: 1px solid rgba(0,0,0,0.06);
+      box-shadow: 0 4px 40px rgba(0,0,0,0.07);
+      padding: 56px 56px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .mission-box > *:not(.mission-orb) {
+      position: relative;
+      z-index: 2;
+    }
+    .mission-orb {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(36px);
+      z-index: 1;
+    }
+    .mission-orb--1 { width: 240px; height: 240px; background: radial-gradient(circle, rgba(255,199,0,0.45) 0%, transparent 70%); top: -40px; left: 8%; animation: orbDrift1 8s ease-in-out infinite; }
+    .mission-orb--2 { width: 200px; height: 200px; background: radial-gradient(circle, rgba(255, 221, 102,0.35) 0%, transparent 70%); bottom: -30px; right: 12%; animation: orbDrift2 11s ease-in-out infinite; }
+    .mission-orb--3 { width: 160px; height: 160px; background: radial-gradient(circle, rgba(255,140,80,0.3) 0%, transparent 70%); top: 32%; right: 32%; animation: orbDrift3 7s ease-in-out infinite; }
+
+    /* Highlighted marker subtle hover & scroll origin */
+    .sfs-mark, .mission-heading-accent {
+      display: inline-block;
+      transform-origin: left center;
+    }
+    .sc-card__content {
+      transform-origin: 50% 0%;
+      will-change: transform;
+      transition: box-shadow 0.35s ease;
+    }
+    .sc-card__content:hover {
+      box-shadow: 0 24px 60px rgba(0,0,0,0.11);
+    }
+    .sc-visual-box svg {
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .sc-card:hover .sc-visual-box svg {
+      transform: scale(1.07) translateY(-4px);
+    }
+    .tc-track {
+      display: flex;
+      gap: 20px;
+      padding: 8px 56px 16px 0;
+      will-change: transform;
+    }
+    .tc-card {
+      transition: box-shadow 0.3s ease;
+    }
+    .tc-card:hover {
+      box-shadow: 0 24px 60px rgba(0,0,0,0.16);
+    }
+    @media (min-width: 961px) {
+      .tc-section {
+        min-height: 85vh;
+        display: flex;
+        align-items: center;
+      }
+      .tc-track {
+        overflow: visible;
+      }
+    }
+    .mission-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+      margin-bottom: 42px;
+    }
+    .mission-eyebrow {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #b07e00;
+      margin-bottom: 16px;
+    }
+    .mission-heading {
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      font-weight: 500;
+      line-height: 1.38;
+      color: #1a1a1a;
+      letter-spacing: -0.64px;
+    }
+    .mission-heading-accent {
+      background: #ffdd66;
+      color: #1a1a1a;
+      border-radius: 10px;
+      padding: 2px 14px 6px;
+      display: inline-block;
+      margin-top: 6px;
+      box-shadow: 0 3px 0 rgba(0,0,0,0.08);
+    }
+    .mission-body {
+      font-size: 1.02rem;
+      line-height: 1.8;
+      color: #555;
+      padding-top: 40px;
+    }
+    .mission-proof-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      background: #fff;
+      border: 1px solid #e8e4da;
+      border-radius: 20px;
+      padding: 24px 28px;
+      margin-bottom: 32px;
+    }
+    .mission-video-wrap {
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #e8e2d6;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+      position: relative;
+      z-index: 2;
+    }
+    .mission-video-wrap video {
+      width: 100%;
+      height: 440px;
+      object-fit: cover;
+      display: block;
+    }
+    .proof-item strong { color: #1a1a1a; font-size: 1.05rem; display: block; margin-bottom: 4px; }
+    .proof-item span { color: #555; font-size: 0.88rem; }
+
+    /* 7. Bold Color-Blocked Testimonials Section (#F2F2F0) */
+    .tc-section {
+      background: #f2f2f0;
+      padding: 84px 0 84px 56px;
+      overflow: hidden;
+    }
+    .tc-inner {
+      display: flex;
+      gap: 52px;
+      align-items: center;
+    }
+    .tc-left {
+      flex-shrink: 0;
+      width: 280px;
+    }
+    .tc-heading {
+      font-size: clamp(2.1rem, 3.2vw, 3.2rem);
+      font-weight: 800;
+      color: #1a1a1a;
+      line-height: 1.06;
+      letter-spacing: -1.8px;
+      margin-bottom: 24px;
+    }
+    .tc-hint {
+      font-size: 0.88rem;
+      color: rgba(26,26,26,0.5);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .tc-hint::before {
+      content: '';
+      width: 30px;
+      height: 2px;
+      background: rgba(26,26,26,0.3);
+    }
+    .tc-track {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      padding: 8px 48px 16px 0;
+      scroll-snap-type: x mandatory;
+    }
+    .tc-card {
+      scroll-snap-align: start;
+      flex-shrink: 0;
+      width: 420px;
+      min-height: 360px;
+      border-radius: 28px;
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.08);
+    }
+    .tc-card--1 { background: #fffaeb; color: #1a1a1a; --pill-bg: #1a1a1a; --pill-fg: #ffdd66; border: 1px solid #e8e4da; }
+    .tc-card--2 { background: #1a1a1a; color: #ffdd66; --pill-bg: #ffdd66; --pill-fg: #1a1a1a; }
+    .tc-card--3 { background: #f0ece4; color: #1a1a1a; --pill-bg: #1a1a1a; --pill-fg: #f0ece4; }
+    .tc-card--4 { background: #FFC700; color: #1a1a1a; --pill-bg: #1a1a1a; --pill-fg: #FFC700; }
+
+    .tc-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--pill-bg);
+      color: var(--pill-fg);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.25rem;
+    }
+    .tc-quote {
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.48;
+      flex: 1;
+    }
+    .tc-pill {
+      display: inline-block;
+      width: fit-content;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      color: var(--pill-fg);
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* 8. Warm Yellow 4-Column Footer (#FFDD66) */
+    .site-footer {
+      background: #ffdd66;
+      color: #1a1a1a;
+    }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 52px;
+      padding: 72px 56px 52px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+    .footer-tagline {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: rgba(26,26,26,0.75);
+      max-width: 290px;
+      margin: 16px 0 20px;
+    }
+    .footer-social { display: flex; gap: 10px; }
+    .footer-social a {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(26,26,26,0.12);
+      color: #1a1a1a;
+      display: grid;
+      place-items: center;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.82rem;
+    }
+    .footer-social a:hover { background: #1a1a1a; color: #ffdd66; }
+    .footer-col-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: rgba(26,26,26,0.55);
+      padding-bottom: 12px;
+      border-bottom: 1.5px solid rgba(26,26,26,0.15);
+      margin-bottom: 16px;
+    }
+    .footer-links { list-style: none; display: grid; gap: 10px; }
+    .footer-links a { color: #1a1a1a; text-decoration: none; font-size: 0.92rem; font-weight: 500; }
+    .footer-links a:hover { opacity: 0.65; }
+    .footer-tin {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #1a1a1a;
+      background: rgba(26, 26, 26,0.1);
+      border: 1px solid rgba(26, 26, 26,0.2);
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+    .footer-cert-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(26,26,26,0.1);
+      border: 1px solid rgba(26,26,26,0.18);
+      border-radius: 999px;
+      padding: 6px 14px;
+    }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 20px 56px;
+      border-top: 1.5px solid rgba(26,26,26,0.15);
+      max-width: 1300px;
+      margin: 0 auto;
+      font-size: 0.82rem;
+      color: rgba(26,26,26,0.62);
+    }
+
+    @media (max-width: 960px) {
+      .hero-overlay { padding: 48px 24px; }
+      .hero-cards { flex-direction: column; }
+      .sc-card { position: static; }
+      .sc-card__content { grid-template-columns: 1fr; }
+      .sc-card__visual { padding: 0 24px 24px; }
+      .mission-top { grid-template-columns: 1fr; gap: 20px; }
+      .mission-body { padding-top: 0; }
+      .tc-section { padding: 56px 20px; }
+      .tc-inner { flex-direction: column; align-items: flex-start; gap: 28px; }
+      .tc-left { width: 100%; }
+      .tc-card { width: 85vw; max-width: 360px; }
+      .footer-inner { grid-template-columns: 1fr 1fr; padding: 48px 24px; gap: 32px; }
+    }
+    @media (max-width: 600px) {
+      .navbar { padding: 0 20px; height: 70px; }
+      .links { display: none; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .footer-bottom { padding: 18px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. Top Announcement Bar -->
+  <div class="uppersection">
+    <h5>Get <span>UP FSDA Compliant</span> Websites, Weekly Stock &amp; PTR/PTC Pricing Portals Across Uttar Pradesh.</h5>
+  </div>
+
+  <!-- 2. Minimal Sticky White Navbar -->
+  <nav class="navbar" role="navigation" aria-label="Main Navigation">
+    <a href="#hero" class="nav-brand">
+      <svg width="42" height="32" viewBox="0 0 48 34" fill="none" aria-hidden="true">
+        <circle cx="24" cy="18" r="7.5" fill="#FFC700"/>
+        <path d="M24 5v4M14 9l2.8 2.8M34 9l-2.8 2.8M10 18h4M34 18h4" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
+        <path d="M4 22c5-4 10-4 15 0s10 4 15 0 7-3 10-1" stroke="#0284C7" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M6 27c5-3.5 9.5-3.5 14 0s9.5 3.5 14 0 6.5-2.5 9-1" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-text">Sunwaves</span>
+    </a>
+    <div class="links">
+      <a href="#hero">Home</a>
+      <a href="#who-we-are">Who we're for</a>
+      <a href="#what-we-offer">What we offer</a>
+      <a href="#testimonials">Trusted Partners</a>
+      <a href="#contact">Contact Us</a>
+    </div>
+  </nav>
+
+  <!-- 3. Full-Bleed Warm Amber Hero -->
+  <header class="hero-section" id="hero">
+    <video class="bg-video" autoplay loop muted playsinline preload="auto" aria-hidden="true">
+      <source src="./shared/videos/hero.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-overlay">
+      <div class="hero-content">
+        <h1 class="hero-heading">Delivering Trusted Pharma<br>Transparency Across<br>Uttar Pradesh</h1>
+        <p class="hero-subtext">Complete, ready-to-deploy public websites for retail medical stores, hospital pharmacies, standalone clinics, and wholesale distributors—built strictly around UP FSDA Circular <span class="mono">FSDA/OC/2026-27/3208</span>.</p>
+        <div class="hero-cards">
+          <div class="hero-card">
+            <h3>Hospital PTR &amp; PTC Portal</h3>
+            <p>Disclose procurement price (PTR) alongside patient selling price (PTC) with 24&times;7 pharmacist shift rosters.</p>
+            <a href="./hospital-clinic-pharmacy/index.html" class="btn-primary">Open Hospital Pharmacy</a>
+          </div>
+          <div class="hero-card">
+            <h3>All 4 Category Portals</h3>
+            <p>Dedicated websites with weekly CSV stock uploads, licence cards, and 1-click printable counter QR standees.</p>
+            <a href="#what-we-offer" class="btn-outline">Explore portals</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 4. Highlighted Statement Section -->
+  <section class="scroll-fill-section" id="who-we-are">
+    <div class="sfs-content">
+      <p class="sfs-text">
+        Sunwaves PharmaSite is the trusted compliance hub for
+        <mark class="sfs-mark">UP FSDA-ready</mark>
+        websites, helping medical stores and hospitals deliver
+        <mark class="sfs-mark">safe, transparent</mark>
+        stock and pricing information every day.
+      </p>
+      <div class="sfs-badges">
+        <div class="sfs-badge">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          <div><strong>FSDA/OC/2026-27/3208</strong><span>Compliance Ready</span></div>
+        </div>
+        <div class="sfs-badge">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3"/></svg>
+          <div><strong>7-Day Refresh</strong><span>Weekly Stock CSV</span></div>
+        </div>
+        <div class="sfs-badge">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9"/></svg>
+          <div><strong>DPCO &amp; Rule 65</strong><span>Pricing &amp; Invoice Standards</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Sticky Stacking Pastel Cards — "What We Offer" -->
+  <section class="sc-section" id="what-we-offer">
+    <div class="sc-header">
+      <h2 class="sc-title">What We Offer</h2>
+      <p class="sc-subtitle">Four tailored websites covering every UP healthcare licensing category with zero login walls, offline QR standees, and CSV imports.</p>
+    </div>
+
+    <ul class="sc-cards">
+      <li class="sc-card sc-card--1">
+        <div class="sc-card__content">
+          <div class="sc-card__text">
+            <span class="sc-card__tag">Form 20 / 21 Retail</span>
+            <h3 class="sc-card__title">Retail Medical Store<br><span>built for UP FSDA.</span></h3>
+            <p class="sc-card__desc">Publish Form 20/21 licences, proprietor details, registered pharmacist photograph &amp; UPPC number, weekly medicine stock via CSV, and a printable cash-counter QR standee.</p>
+            <div class="sc-card__actions">
+              <a class="sc-link" href="./retail-medical-store/index.html">Open Portal &rarr;</a>
+              <a class="sc-link sc-link--sec" href="./retail-medical-store/README.md">Compliance Guide</a>
+            </div>
+          </div>
+          <div class="sc-card__visual">
+            <div class="sc-visual-box" style="background:linear-gradient(145deg,#e3f0ff,#ebe3d5);">
+              <svg width="108" height="108" viewBox="0 0 24 24" fill="none" stroke="#0b5ed7" stroke-width="1.6"><circle cx="11" cy="11" r="7" fill="rgba(11,94,215,0.12)"/><path d="M16.5 16.5L21 21" stroke-linecap="round"/><path d="M11 8v6M8 11h6" stroke-linecap="round"/></svg>
+              <strong style="color:#0b5ed7;font-size:1.05rem;">Licence + Pharmacist + Weekly Stock</strong>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="sc-card sc-card--2">
+        <div class="sc-card__content">
+          <div class="sc-card__text">
+            <span class="sc-card__tag">Strictest PTR / PTC Tier</span>
+            <h3 class="sc-card__title">Hospital &amp; Clinic Pharmacy<br><span>transparent pricing.</span></h3>
+            <p class="sc-card__desc">Built for the highest-scrutiny hospital &amp; nursing home tier: itemized PTR (purchase price) vs. PTC (patient selling price), automatic savings calculation, and 24&times;7 shift pharmacist roster.</p>
+            <div class="sc-card__actions">
+              <a class="sc-link" href="./hospital-clinic-pharmacy/index.html">Open Portal &rarr;</a>
+              <a class="sc-link sc-link--sec" href="./hospital-clinic-pharmacy/README.md">PTR/PTC Rules</a>
+            </div>
+          </div>
+          <div class="sc-card__visual">
+            <div class="sc-visual-box" style="background:linear-gradient(145deg,#ffe7db,#ebe3d5);">
+              <svg width="108" height="108" viewBox="0 0 24 24" fill="none" stroke="#d65b00" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="3" fill="rgba(214,91,0,0.12)"/><path d="M12 8v8M8 12h8" stroke-linecap="round"/></svg>
+              <strong style="color:#d65b00;font-size:1.05rem;">PTR vs. PTC Itemized Ledger</strong>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="sc-card sc-card--3">
+        <div class="sc-card__content">
+          <div class="sc-card__text">
+            <span class="sc-card__tag">UP CEA Registered</span>
+            <h3 class="sc-card__title">Standalone Clinic<br><span>zero hidden charges.</span></h3>
+            <p class="sc-card__desc">Display CMO Clinical Establishment registration, doctor UP Medical Council IDs, transparent consultation &amp; procedure tariffs, Bio-Medical Waste tie-up, and crash-cart audit logs.</p>
+            <div class="sc-card__actions">
+              <a class="sc-link" href="./standalone-clinic/index.html">Open Portal &rarr;</a>
+              <a class="sc-link sc-link--sec" href="./standalone-clinic/README.md">CEA Guide</a>
+            </div>
+          </div>
+          <div class="sc-card__visual">
+            <div class="sc-visual-box" style="background:linear-gradient(145deg,#fff3c4,#ebe3d5);">
+              <svg width="108" height="108" viewBox="0 0 24 24" fill="none" stroke="#b07e00" stroke-width="1.6"><path d="M4 13h4l2-5 4 9 2-4h4" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="4" width="18" height="16" rx="3" fill="rgba(176, 126, 0,0.08)"/></svg>
+              <strong style="color:#b07e00;font-size:1.05rem;">CMO Registration &amp; Tariff Card</strong>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="sc-card sc-card--4">
+        <div class="sc-card__content">
+          <div class="sc-card__text">
+            <span class="sc-card__tag">Form 20B / 21B B2B</span>
+            <h3 class="sc-card__title">Wholesale Pharma<br><span>batch-level traceability.</span></h3>
+            <p class="sc-card__desc">WHO-GMP injectable &amp; cold-chain B2B catalogue with batch, expiry, HSN/GST, official PTR rates, and an interactive Rule 65 Buyer Drug Licence verification invoice simulator.</p>
+            <div class="sc-card__actions">
+              <a class="sc-link" href="./wholesale-pharma/index.html">Open Portal &rarr;</a>
+              <a class="sc-link sc-link--sec" href="./wholesale-pharma/README.md">Rule 65 Guide</a>
+            </div>
+          </div>
+          <div class="sc-card__visual">
+            <div class="sc-visual-box" style="background:linear-gradient(145deg,#ffe0f4,#ebe3d5);">
+              <svg width="108" height="108" viewBox="0 0 24 24" fill="none" stroke="#b8007a" stroke-width="1.6"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" fill="rgba(184,0,122,0.12)"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+              <strong style="color:#b8007a;font-size:1.05rem;">20B/21B &amp; Rule 65 B2B Gate</strong>
+            </div>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 6. Mission Box (#F0ECE4 outer + #FFFAEB cream card) -->
+  <section class="mission-section" id="mission">
+    <div class="mission-box">
+      <div class="mission-orb mission-orb--1" aria-hidden="true"></div>
+      <div class="mission-orb mission-orb--2" aria-hidden="true"></div>
+      <div class="mission-orb mission-orb--3" aria-hidden="true"></div>
+      <div class="mission-top">
+        <div>
+          <h2 class="mission-heading">
+            Transparency that reaches<br>
+            <span class="mission-heading-accent">every patient.</span>
+          </h2>
+        </div>
+        <p class="mission-body">
+          Under Uttar Pradesh FSDA guidelines, every pharmacy and hospital dispensary must make licensing, registered pharmacist credentials, weekly stock, and medicine pricing openly accessible via web and counter QR codes — empowering patients with clarity and trust before every bill.
+        </p>
+      </div>
+      <div class="mission-proof-strip">
+        <div class="proof-item"><strong>Zero Login Required</strong><span>Publicly readable by consumers &amp; Drug Inspectors on mobile or desktop.</span></div>
+        <div class="proof-item"><strong>Offline QR Standees</strong><span>Self-contained ISO/IEC 18004 SVG QR engine built into every folder.</span></div>
+        <div class="proof-item"><strong>Instant CSV Updates</strong><span>Refresh weekly stock, PTR/PTC rates, or clinic tariffs straight from Excel/CSV.</span></div>
+        <div class="proof-item"><strong>Audit-Ready Layout</strong><span>Direct links to all four compliance checklists &amp; statutory billing rules.</span></div>
+      </div>
+      <div class="mission-video-wrap">
+        <video autoplay loop muted playsinline preload="auto" aria-label="Healthcare community outreach video">
+          <source src="./shared/videos/mission.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Bold Color-Blocked Testimonials Row (#F2F2F0) -->
+  <section class="tc-section" id="testimonials">
+    <div class="tc-inner">
+      <div class="tc-left">
+        <h2 class="tc-heading">Trusted by Healthcare Partners</h2>
+        <span class="tc-hint">Scroll to explore</span>
+      </div>
+      <div class="tc-track">
+        <article class="tc-card tc-card--1">
+          <div class="tc-avatar">SM</div>
+          <p class="tc-quote">"Having our Form 20/21 licence, pharmacist photo, and weekly stock CSV published online made our UP FSDA inspection completely effortless."</p>
+          <a href="./retail-medical-store/index.html" class="tc-pill">Retail Medical Store — Lucknow</a>
+        </article>
+        <article class="tc-card tc-card--2">
+          <div class="tc-avatar">HP</div>
+          <p class="tc-quote">"Disclosing PTR alongside PTC and our 3-shift pharmacist roster built immediate trust with ICU patient families and visiting inspectors."</p>
+          <a href="./hospital-clinic-pharmacy/index.html" class="tc-pill">Hospital Pharmacy — Kanpur</a>
+        </article>
+        <article class="tc-card tc-card--3">
+          <div class="tc-avatar">RP</div>
+          <p class="tc-quote">"Our consultation rate card, doctor UP Medical Council IDs, and crash-cart audit log are now crystal clear right from reception QR."</p>
+          <a href="./standalone-clinic/index.html" class="tc-pill">Standalone Clinic — Hazratganj</a>
+        </article>
+        <article class="tc-card tc-card--4">
+          <div class="tc-avatar">MN</div>
+          <p class="tc-quote">"The batch, expiry, and official PTR catalogue makes cross-auditing hospital tax invoices seamless under Rule 65."</p>
+          <a href="./wholesale-pharma/index.html" class="tc-pill">Wholesale Pharma — UP Zone</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Warm Pastel Yellow 4-Column Footer (#FFDD66) -->
+  <footer class="site-footer" id="contact">
+    <div class="footer-inner">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <svg width="38" height="28" viewBox="0 0 48 34" fill="none">
+            <circle cx="24" cy="18" r="7.5" fill="#F59E0B"/>
+            <path d="M4 22c5-4 10-4 15 0s10 4 15 0 7-3 10-1" stroke="#0284C7" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M6 27c5-3.5 9.5-3.5 14 0s9.5 3.5 14 0 6.5-2.5 9-1" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <strong style="font-size:1.28rem;color:#111;">Sunwaves PharmaSite</strong>
+        </div>
+        <p class="footer-tagline">Sunwaves-inspired digital transparency suite — built for Uttar Pradesh medical stores, hospital pharmacies, clinics, and wholesale distributors.</p>
+        <div class="footer-social">
+          <a href="#hero" aria-label="LinkedIn">in</a>
+          <a href="#hero" aria-label="X">X</a>
+          <a href="#hero" aria-label="Facebook">f</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="./retail-medical-store/index.html">Retail Medical Store</a></li>
+          <li><a href="./hospital-clinic-pharmacy/index.html">Hospital Pharmacy</a></li>
+          <li><a href="./standalone-clinic/index.html">Standalone Clinic</a></li>
+          <li><a href="./wholesale-pharma/index.html">Wholesale Pharma</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">Compliance Scope</h4>
+        <p style="font-size:0.9rem;line-height:1.75;color:rgba(26,26,26,0.82);">
+          <strong>Uttar Pradesh FSDA</strong><br>
+          Circular No. 2026-27/3208<br>
+          Drugs &amp; Cosmetics Rule 65<br>
+          UP Clinical Establishments Act
+        </p>
+        <span class="footer-tin">Effective Nov 1, 2026</span>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">Resources</h4>
+        <ul class="footer-links">
+          <li><a href="./README.md">Master Overview</a></li>
+          <li><a href="./retail-medical-store/README.md">Retail Checklist</a></li>
+          <li><a href="./hospital-clinic-pharmacy/README.md">PTR/PTC Checklist</a></li>
+          <li><a href="./wholesale-pharma/README.md">Wholesale Checklist</a></li>
+        </ul>
+        <span class="footer-cert-badge">&#10003; UP FSDA Portal Ready</span>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; <span id="current-year">2027</span> PharmaSite UP. Design &amp; motion inspired by Sunwaves Pharma.</p>
+      <div>Privacy Policy &middot; Terms of Use &middot; Regulatory Info</div>
+    </div>
+  </footer>
+
+  <!-- Exact Sunwaves Pharma Animation Stack: Lenis + GSAP + ScrollTrigger -->
+  <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var yearEl = document.getElementById("current-year");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // Fallback gracefully if CDN is blocked offline
+      if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      // 1. Exact Sunwaves Lenis Smooth Scroll
+      var lenis = null;
+      if (typeof Lenis !== "undefined") {
+        lenis = new Lenis({
+          lerp: 0.14,
+          wheelMultiplier: 1.55,
+          touchMultiplier: 1.8,
+          smoothWheel: true
+        });
+        window.lenis = lenis;
+        function raf(time) {
+          lenis.raf(time);
+          ScrollTrigger.update();
+          requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+      }
+
+      // Smooth anchor navigation synced with Lenis
+      document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+        anchor.addEventListener("click", function (e) {
+          var targetId = this.getAttribute("href");
+          if (!targetId || targetId === "#") return;
+          var targetEl = document.querySelector(targetId);
+          if (!targetEl) return;
+          e.preventDefault();
+          var nav = document.querySelector(".navbar");
+          var offset = nav ? nav.offsetHeight : 0;
+          if (lenis) {
+            lenis.scrollTo(targetEl, {
+              offset: -offset,
+              duration: 1.2,
+              easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }
+            });
+          } else {
+            var y = targetEl.getBoundingClientRect().top + window.pageYOffset - offset;
+            window.scrollTo({ top: y, behavior: "smooth" });
+          }
+        });
+      });
+
+      // 2. Hero Entrance Stagger Animation
+      gsap.from(".hero-heading, .hero-subtext, .hero-card", {
+        y: 34,
+        opacity: 0,
+        duration: 0.9,
+        stagger: 0.14,
+        ease: "power3.out",
+        clearProps: "transform"
+      });
+
+      // 3. Highlighted Statement Marker Pills Reveal
+      gsap.from(".sfs-mark", {
+        scale: 0.88,
+        y: 10,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.18,
+        ease: "back.out(1.6)",
+        scrollTrigger: {
+          trigger: ".scroll-fill-section",
+          start: "top 75%",
+          once: true
+        }
+      });
+
+      gsap.from(".sfs-badge", {
+        y: 18,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.12,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: ".sfs-badges",
+          start: "top 85%",
+          once: true
+        }
+      });
+
+      // 4. Sticky Stacking Cards Depth Scale-Down (desktop)
+      var mm = gsap.matchMedia();
+      mm.add("(min-width: 961px)", function () {
+        var cards = gsap.utils.toArray(".sc-card");
+        cards.forEach(function (card, i) {
+          if (i === cards.length - 1) return;
+          var content = card.querySelector(".sc-card__content");
+          if (!content) return;
+          gsap.to(content, {
+            scale: 0.90 + i * 0.025,
+            ease: "none",
+            scrollTrigger: {
+              trigger: cards[i + 1],
+              start: "top 85%",
+              end: "top 18%",
+              scrub: 0.3
+            }
+          });
+        });
+
+        // 5. Pinned Horizontal Scrolling Testimonials Carousel (exact Sunwaves effect)
+        var track = document.querySelector(".tc-track");
+        var section = document.querySelector(".tc-section");
+        if (track && section) {
+          function getScrollDistance() {
+            return Math.max(0, track.scrollWidth - (window.innerWidth - 360));
+          }
+          gsap.to(track, {
+            x: function () { return -getScrollDistance(); },
+            ease: "none",
+            scrollTrigger: {
+              trigger: section,
+              start: "top 80px",
+              end: function () { return "+=" + Math.max(260, Math.round(getScrollDistance() * 0.6)); },
+              pin: true,
+              scrub: 0.4,
+              invalidateOnRefresh: true
+            }
+          });
+        }
+      });
+
+      // 6. Mission Box Reveal
+      gsap.from(".mission-box", {
+        y: 40,
+        opacity: 0,
+        duration: 0.85,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: ".mission-section",
+          start: "top 80%",
+          once: true
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

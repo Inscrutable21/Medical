@@ -1,0 +1,11 @@
+brand_name,generic_name,manufacturer,category,pack_size,ptr,ptc,mrp,stock_qty,stock_status
+SunPoly-B 500000 IU Injection,Polymyxin B Sulphate 500000 IU Lyophilized,Sunwaves Sterile Formulations (WHO-GMP),Critical Care Injectables,1 Single-Dose Vial,485.00,560.00,1450.00,42,In Stock
+ColistiWave 1 MIU Injection,Colistimethate Sodium 1000000 IU,Sunwaves Sterile Formulations (WHO-GMP),Critical Care Injectables,1 Vial + Diluent,310.00,365.00,980.00,55,In Stock
+MeroSun 1g IV Injection,Meropenem Trihydrate IP 1000mg,Cipla Critical Care Ltd,Critical Care Injectables,1 Glass Vial (20ml),420.00,490.00,1120.00,84,In Stock
+TerliPress 1mg Injection,Terlipressin Acetate 1mg/10ml,Sun Pharmaceutical Industries,ICU & Cardiac,10ml Ampoule,390.00,455.00,1050.00,28,In Stock
+PantoWave 40mg IV,Pantoprazole Sodium 40mg Sterile Powder,Alkem Hospital Division,GI & Ward Injectables,1 Vial + 10ml NaCl,22.50,28.00,54.80,240,In Stock
+TazoWave 4.5g Injection,Piperacillin 4g + Tazobactam 500mg,Lupin Institutional Care,Critical Care Injectables,1 Single Vial,165.00,198.00,462.00,115,In Stock
+AlbuPure 20% Infusion 100ml,Human Normal Albumin IP 20%,Reliance Life Sciences,IV Fluids & Biologics,100ml Glass Bottle,3650.00,4050.00,5680.00,16,In Stock
+EnoxaSun 40mg PFS,Enoxaparin Sodium 40mg/0.4ml,Sanofi Healthcare India,ICU & Cardiac,1 Pre-filled Syringe,295.00,345.00,485.00,64,In Stock
+Ringer Lactate IV 500ml,Compound Sodium Lactate Injection IP,Fresenius Kabi India,IV Fluids & Biologics,500ml Eurohead Bottle,24.00,30.00,46.50,420,In Stock
+VancoSun 500mg IV,Vancomycin Hydrochloride IP 500mg,Abbott Hospital Care,Critical Care Injectables,1 Lyophilized Vial,178.00,212.00,395.00,8,Low Stock

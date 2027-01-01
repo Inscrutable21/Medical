@@ -1,0 +1,11 @@
+service_code,service_name,category,inclusion_notes,fee_inr
+OPD-001,General Physician & Internal Medicine Consultation,OPD Consultations,Includes 1 free follow-up within 5 days,500
+OPD-002,Diabetology & Metabolic Specialist Consultation,OPD Consultations,Includes capillary glucometry & diet chart,700
+OPD-003,Pediatric & Child Wellness Consultation,OPD Consultations,Includes growth & immunization review,600
+OPD-004,Emergency / After-Hours Outpatient Assessment,OPD Consultations,Available 08:00 PM - 10:00 PM,800
+DIAG-101,12-Lead Digital Resting ECG with Interpretation,Diagnostics & Point-of-Care,Instant printed & digital cardiogram,350
+DIAG-102,Nebulization Therapy (Single Sterile Respule),Minor Procedures,Administered in clinic day-care bay,200
+PROC-201,Aseptic Wound Dressing & Suture Care (Minor),Minor Procedures,Sterile disposable dressing kit included,400
+PROC-202,IM / IV Injection Administration (With Valid Rx),Minor Procedures,Administration fee only; excludes external drug cost,150
+VACC-301,Adult Influenza Quadrivalent Vaccination (Cold-Chain),Vaccinations & Day-Care,2-8°C WHO-GMP pre-filled syringe + observation,1450
+VACC-302,Tetanus Toxoid (TT) Prophylaxis Injection,Vaccinations & Day-Care,Batch-logged emergency tray administration,120

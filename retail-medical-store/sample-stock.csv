@@ -1,0 +1,11 @@
+brand_name,generic_name,manufacturer,category,pack_size,schedule,mrp,stock_qty,stock_status
+Augmentin 625 Duo Tablet,Amoxycillin 500mg + Clavulanic Acid 125mg,GlaxoSmithKline Pharmaceuticals,Tablets & Capsules,Strip of 10 Tablets,Sch H,204.50,48,In Stock
+Dolo 650 Tablet,Paracetamol 650mg,Micro Labs Ltd,Tablets & Capsules,Strip of 15 Tablets,OTC,33.60,180,In Stock
+Pan-D Capsule PR,Pantoprazole 40mg + Domperidone 30mg,Alkem Laboratories Ltd,Tablets & Capsules,Strip of 15 Capsules,Sch H,210.00,64,In Stock
+Azithral 500 Tablet,Azithromycin 500mg,Alembic Pharmaceuticals Ltd,Tablets & Capsules,Strip of 5 Tablets,Sch H1,132.40,26,In Stock
+Telma 40 Tablet,Telmisartan 40mg,Glenmark Pharmaceuticals,Tablets & Capsules,Strip of 30 Tablets,Sch H,228.00,52,In Stock
+Lantus Solostar Pen 100IU/ml,Insulin Glargine 100IU/ml,Sanofi India Ltd,Cold-Chain (2-8°C),1 Pre-filled Pen (3ml),Sch H,684.00,9,Low Stock
+Monocef 1g Injection,Ceftriaxone 1000mg Sterile Powder,Aristo Pharmaceuticals,Injectables,1 Vial + Sterile Water,Sch H1,67.85,35,In Stock
+Ascoril LS Expectorant,Ambroxol + Levosalbutamol + Guaiphenesin,Glenmark Pharmaceuticals,Syrups & Drops,100ml Bottle,Sch H,118.00,40,In Stock
+Shelcal 500 Tablet,Elemental Calcium 500mg + Vitamin D3 250IU,Torrent Pharmaceuticals,Tablets & Capsules,Strip of 15 Tablets,OTC,144.00,75,In Stock
+Alprax 0.25 Tablet,Alprazolam 0.25mg,Torrent Pharmaceuticals,Tablets & Capsules,Strip of 15 Tablets,Sch H1,42.50,0,Out of Stock
