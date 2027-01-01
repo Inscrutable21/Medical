@@ -703,18 +703,29 @@ canvas {
     gap: 28px !important;
     max-width: 100% !important;
   }
-  .sfs-text {
-    font-size: clamp(1.26rem, 4.8vw, 1.58rem) !important;
-    line-height: 1.55 !important;
+  /* Keep highlighted yellow pills cleanly unbroken on all viewports */
+  .sfs-text,
+  .cs-text {
+    font-size: clamp(1.2rem, 4.4vw, 1.52rem) !important;
+    line-height: 1.62 !important;
     text-align: center !important;
     color: #1a1a1a !important;
+    padding: 0 4px !important;
   }
-  .sfs-mark {
+  .sfs-mark,
+  .cs-mark {
+    display: inline-block !important;
+    white-space: nowrap !important;
     background: #ffdd66 !important;
     color: #1a1a1a !important;
     border-radius: 8px !important;
     padding: 2px 10px 4px !important;
+    margin: 2px 2px !important;
+    line-height: 1.25 !important;
     font-weight: 700 !important;
+    vertical-align: baseline;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
   }
   /* Badges as stacked modern rounded cards (yellow/cream/charcoal palette) */
   .sfs-badges {
