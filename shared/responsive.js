@@ -15,20 +15,15 @@
     btn.setAttribute('aria-label', 'Toggle navigation menu');
     btn.setAttribute('aria-expanded', 'false');
     btn.innerHTML =
-      '<svg class="icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">' +
-        '<line x1="3" y1="6" x2="21" y2="6"></line>' +
-        '<line x1="3" y1="12" x2="21" y2="12"></line>' +
-        '<line x1="3" y1="18" x2="21" y2="18"></line>' +
-      '</svg>' +
-      '<svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">' +
-        '<line x1="5" y1="5" x2="19" y2="19"></line>' +
-        '<line x1="19" y1="5" x2="5" y2="19"></line>' +
-      '</svg>';
+      '<span class="hamburger-line"></span>' +
+      '<span class="hamburger-line"></span>' +
+      '<span class="hamburger-line"></span>';
 
     container.appendChild(btn);
 
     function setOpen(open) {
       links.classList.toggle('is-open', open);
+      btn.classList.toggle('active', open);
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     }
 
@@ -57,7 +52,7 @@
     });
 
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 860 && links.classList.contains('is-open')) {
+      if (window.innerWidth > 768 && links.classList.contains('is-open')) {
         setOpen(false);
       }
     });

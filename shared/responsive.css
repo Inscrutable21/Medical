@@ -1,6 +1,7 @@
-/* Shared Mobile & Tablet Responsive System — ArogyaCare UP FSDA Portals */
+/* Exact Sunwaves Pharma Mobile & Tablet Responsive System — ArogyaCare UP FSDA Portals
+   Palette: Yellow / Cream / White / Charcoal (#FFC700, #FFDD66, #FFFAEB, #F0ECE4, #FFFFFF, #1A1A1A) — Zero Green */
 
-/* Global safety against horizontal overflow and awkward zoom */
+/* Global overflow & text-size safety */
 html {
   -webkit-text-size-adjust: 100%;
   overflow-x: clip;
@@ -23,38 +24,56 @@ canvas {
   word-break: break-word;
 }
 
-/* Hamburger button (hidden on desktop) */
-.mobile-menu-btn {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  border: 1.5px solid rgba(26, 26, 26, 0.14);
-  background: #ffffff;
-  color: #1a1a1a;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: background 0.18s ease, border-color 0.18s ease;
-}
-.mobile-menu-btn:hover,
-.mobile-menu-btn:focus-visible {
-  background: #fffaeb;
-  border-color: #ffc700;
-  outline: none;
-}
-.mobile-menu-btn .icon-close {
-  display: none;
-}
-.mobile-menu-btn[aria-expanded="true"] .icon-open {
-  display: none;
-}
-.mobile-menu-btn[aria-expanded="true"] .icon-close {
-  display: block;
+/* Scroll offset for sticky navbar */
+#hero,
+#who-we-are,
+#what-we-offer,
+#mission,
+#testimonials,
+#credentials,
+#registration,
+#standards,
+#counter-qr,
+#reception-qr,
+#warehouse-qr,
+#rule65-gate,
+#contact {
+  scroll-margin-top: 80px;
 }
 
-/* Smooth horizontal touch scroll for data tables on all viewports */
+/* Animated 3-line Hamburger (hidden on desktop) */
+.mobile-menu-btn {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;
+  height: 20px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 1001;
+  flex-shrink: 0;
+}
+.mobile-menu-btn .hamburger-line {
+  width: 100%;
+  height: 2.5px;
+  background-color: #1a1a1a;
+  border-radius: 2px;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+  display: block;
+}
+.mobile-menu-btn[aria-expanded="true"] .hamburger-line:nth-child(1) {
+  transform: translateY(8.5px) rotate(45deg);
+}
+.mobile-menu-btn[aria-expanded="true"] .hamburger-line:nth-child(2) {
+  opacity: 0;
+}
+.mobile-menu-btn[aria-expanded="true"] .hamburger-line:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+/* Smooth horizontal touch scroll for data tables */
 .table-wrap {
   width: 100%;
   overflow-x: auto;
@@ -65,29 +84,21 @@ canvas {
 }
 
 /* =========================================================
-   TABLET & SMALL DESKTOP (<= 1024px)
+   TABLET (max-width: 1024px) — Exact Sunwaves breakpoints
    ========================================================= */
 @media (max-width: 1024px) {
   .navbar-inner {
-    padding: 0 24px;
-    height: 74px;
-  }
-  .navbar {
-    padding-left: 24px;
-    padding-right: 24px;
+    padding: 0 28px;
   }
   .hero-overlay {
-    padding: 52px 32px !important;
+    width: 92%;
+    padding: 48px 44px;
   }
-  .hero-section {
-    min-height: 580px;
+  .hero-heading {
+    font-size: clamp(2.4rem, 4.5vw, 3.2rem);
   }
   .hero-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-  }
-  .scroll-fill-section {
-    padding: 72px 28px 64px;
+    height: auto;
   }
   .sc-section {
     padding: 36px 24px 56px;
@@ -103,51 +114,6 @@ canvas {
   .sc-card__visual {
     padding: 20px 20px 20px 0 !important;
   }
-  .mission-section {
-    padding: 40px 24px;
-  }
-  .mission-box {
-    padding: 40px 32px 36px;
-  }
-  .mission-top,
-  .mission-video-top {
-    gap: 32px;
-  }
-  .mission-video-wrap video {
-    height: 360px;
-  }
-  .tc-section {
-    padding: 64px 0 64px 32px;
-  }
-  .tc-left {
-    width: 240px;
-  }
-  .tc-card {
-    width: 360px;
-    min-height: 320px;
-    padding: 28px;
-  }
-  .sf-inner,
-  .footer-inner {
-    padding: 56px 32px 40px;
-    gap: 36px;
-  }
-  .sf-bottom,
-  .footer-bottom {
-    padding: 18px 32px;
-  }
-  .section-container,
-  .container,
-  main {
-    padding-left: 24px;
-    padding-right: 24px;
-  }
-  .credentials-grid,
-  .b2b-gate-grid,
-  .standee-grid,
-  .quality-grid {
-    gap: 20px;
-  }
   .pricing-kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
@@ -155,88 +121,83 @@ canvas {
   .pharmacist-roster {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
-  .med-photo-wrap {
-    height: 240px;
+  /* Sunwaves Tablet Footer: 2-column with brand row horizontally aligned */
+  .sf-inner,
+  .footer-inner {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 48px !important;
+    padding: 56px 40px 40px !important;
+  }
+  .sf-brand,
+  .footer-brand {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 40px;
+  }
+  .sf-tagline,
+  .footer-tagline {
+    max-width: 400px;
+  }
+  .sf-bottom,
+  .footer-bottom {
+    padding: 20px 40px !important;
   }
 }
 
 /* =========================================================
-   MOBILE NAVIGATION & STACKING BREAKPOINT (<= 860px)
+   MISSION & STACKING CARDS (max-width: 900px)
    ========================================================= */
-@media (max-width: 860px) {
-  /* Navbar turns into slim bar + accessible dropdown drawer */
-  .navbar {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    padding: 0 20px !important;
-    min-height: 68px;
-    height: auto !important;
-    flex-wrap: wrap;
+@media (max-width: 900px) {
+  .mission-section {
+    padding: 24px 16px !important;
   }
-  .navbar-inner {
-    width: 100%;
-    padding: 10px 0 !important;
-    height: 68px !important;
-    flex-wrap: nowrap;
-    position: relative;
+  .mission-box {
+    padding: 32px 20px 28px !important;
+    border-radius: 20px !important;
   }
-  .mobile-menu-btn {
-    display: inline-flex;
+  .mission-top,
+  .mission-video-top {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+    margin-bottom: 28px !important;
   }
-
-  .navbar .links,
-  .navbar .nav-links {
-    display: none !important;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background: #ffffff;
-    border-top: 1px solid rgba(26, 26, 26, 0.08);
-    border-bottom: 2px solid #ffc700;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
-    flex-direction: column !important;
-    align-items: stretch !important;
-    gap: 0 !important;
-    padding: 8px 16px 16px !important;
-    z-index: 1050;
+  .mission-heading {
+    font-size: clamp(1.7rem, 7vw, 2.4rem) !important;
   }
-  .navbar .links.is-open,
-  .navbar .nav-links.is-open {
-    display: flex !important;
+  .mission-body {
+    padding-top: 0 !important;
+    font-size: 0.96rem !important;
+    line-height: 1.65 !important;
   }
-  .navbar .links a,
-  .navbar .nav-links a {
-    display: flex;
-    align-items: center;
-    min-height: 46px;
-    padding: 10px 14px;
-    border-radius: 10px;
-    font-size: 0.98rem !important;
-    font-weight: 600 !important;
-    color: #1a1a1a !important;
-    border-bottom: 1px solid rgba(26, 26, 26, 0.05);
+  .mission-orb--1 { width: 140px !important; height: 140px !important; }
+  .mission-orb--2 { width: 120px !important; height: 120px !important; }
+  .mission-orb--3 { width: 100px !important; height: 100px !important; }
+  .mission-video-wrap {
+    border-radius: 16px !important;
   }
-  .navbar .links a:last-child,
-  .navbar .nav-links a:last-child {
-    border-bottom: none;
-  }
-  .navbar .links a:hover,
-  .navbar .links a:active,
-  .navbar .nav-links a:hover,
-  .navbar .nav-links a:active,
-  .navbar .nav-links a.active-link {
-    background: #fffaeb;
-    color: #1a1a1a !important;
+  .mission-video-wrap video {
+    height: 260px !important;
+    border-radius: 16px !important;
+    object-position: center 85%;
   }
 
-  /* Unstack sticky cards so scrolling feels natural on tablets & phones */
+  /* Collapse 2-column UP FSDA compliance cards */
+  .credentials-grid,
+  .b2b-gate-grid,
+  .standee-grid,
+  .hero-grid,
+  .form-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Unstack sticky cards on tablet/mobile */
   .sc-card {
     position: static !important;
   }
   .sc-cards {
-    gap: 22px !important;
+    gap: 20px !important;
   }
   .sc-card__content {
     grid-template-columns: 1fr !important;
@@ -245,112 +206,82 @@ canvas {
     border-radius: 22px !important;
   }
   .sc-card__text {
-    padding: 28px 24px 20px !important;
-    gap: 14px !important;
+    padding: 28px 22px 24px !important;
+    gap: 12px !important;
   }
   .sc-card__tag {
-    margin-bottom: 8px !important;
+    margin-bottom: 14px !important;
+    padding: 5px 14px !important;
   }
   .sc-card__title {
-    font-size: clamp(1.55rem, 4.5vw, 2.1rem) !important;
-    letter-spacing: -0.6px !important;
-    margin-bottom: 6px !important;
+    font-size: clamp(1.4rem, 6vw, 1.85rem) !important;
+    margin-bottom: 10px !important;
+    letter-spacing: -0.5px !important;
   }
-  .sc-card__visual {
-    padding: 0 20px 22px !important;
-    height: 260px !important;
+  .sc-card__desc {
+    font-size: 0.96rem !important;
+    line-height: 1.6 !important;
+    margin-bottom: 18px !important;
   }
-  .sc-visual-box {
-    border-radius: 18px !important;
-  }
-
-  /* Collapse 2-column grids cleanly */
-  .mission-top,
-  .mission-video-top,
-  .credentials-grid,
-  .b2b-gate-grid,
-  .standee-grid,
-  .hero-grid,
-  .form-grid {
-    grid-template-columns: 1fr !important;
-  }
-  .mission-body {
-    padding-top: 0 !important;
-  }
-  .mission-video-wrap video {
-    height: 300px;
-  }
-
-  /* Hero stacking */
-  .hero-cards {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 14px !important;
-  }
-  .hero-card {
-    min-height: auto !important;
-  }
-
-  /* Testimonials horizontal swipe */
-  .tc-section {
-    padding: 56px 20px !important;
-  }
-  .tc-inner {
+  .sc-card__actions {
     flex-direction: column !important;
     align-items: stretch !important;
-    gap: 24px !important;
-  }
-  .tc-left {
+    gap: 10px !important;
     width: 100% !important;
+    margin-top: 8px !important;
   }
-  .tc-track {
-    padding: 8px 4px 16px 0 !important;
-    overflow-x: auto !important;
-    -webkit-overflow-scrolling: touch;
-    scroll-snap-type: x mandatory;
+  .sc-link {
+    width: 100% !important;
+    justify-content: center !important;
+    padding: 12px 18px !important;
   }
-  .tc-card {
-    width: 80vw !important;
-    max-width: 360px !important;
-    min-height: 280px !important;
-    padding: 26px !important;
+  .sc-card__visual {
+    height: 260px !important;
+    padding: 0 20px 24px !important;
   }
-
-  /* Footer tablet 2-col */
-  .sf-inner,
-  .footer-inner {
-    grid-template-columns: 1fr 1fr !important;
-    padding: 48px 24px 36px !important;
-    gap: 32px !important;
-  }
-  .sf-brand,
-  .footer-brand {
-    grid-column: 1 / -1;
+  .sc-visual-box,
+  .sc-visual-box img {
+    border-radius: 18px !important;
   }
 }
 
 /* =========================================================
-   PHONES (<= 640px)
+   SUNWAVES EXACT MOBILE VIEW (max-width: 768px)
    ========================================================= */
-@media (max-width: 640px) {
-  /* Announcement bar & top compliance strip */
+@media (max-width: 768px) {
+  #hero,
+  #who-we-are,
+  #what-we-offer,
+  #mission,
+  #testimonials,
+  #credentials,
+  #registration,
+  #standards,
+  #counter-qr,
+  #reception-qr,
+  #warehouse-qr,
+  #rule65-gate,
+  #contact {
+    scroll-margin-top: 70px;
+  }
+
+  /* 1. Announcement / Compliance Bar */
   .uppersection {
     padding: 10px 14px;
     min-height: auto;
   }
   .uppersection h5 {
-    font-size: 0.84rem;
-    line-height: 1.5;
+    font-size: clamp(0.82rem, 3vw, 0.95rem);
+    line-height: 1.48;
   }
   .uppersection span {
-    padding: 2px 8px;
+    padding: 3px 8px;
     margin: 2px 2px;
-    font-size: 0.8rem;
   }
   .compliance-strip {
-    padding: 10px 14px;
-    font-size: 0.8rem;
+    padding: 10px 16px;
     min-height: auto;
+    font-size: 0.8rem;
   }
   .compliance-strip-inner {
     flex-direction: column;
@@ -365,136 +296,331 @@ canvas {
     padding: 3px 9px;
   }
 
-  /* Navbar */
+  /* 2. Sunwaves Mobile Navbar: 70px, logo left, centered title, animated hamburger + slide-down menu */
   .navbar {
-    padding: 0 16px !important;
-    min-height: 64px;
+    padding: 0 20px !important;
+    height: 70px !important;
+    min-height: 70px !important;
+    position: sticky !important;
+    top: 0;
+    z-index: 1000;
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
   }
   .navbar-inner {
-    height: 64px !important;
+    width: 100%;
+    height: 70px !important;
+    padding: 0 !important;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .nav-brand,
+  .brand {
+    position: static;
+    transform: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+  }
+  .nav-brand svg,
+  .brand svg {
+    width: 34px;
+    height: 26px;
   }
   .brand-text,
   .brand-title {
-    font-size: 1.2rem !important;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.25rem !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.3px;
+    color: #111111;
+    white-space: nowrap;
+  }
+  .mobile-menu-btn {
+    display: flex !important;
   }
 
-  /* Hero */
-  .hero-section {
-    min-height: auto !important;
+  .navbar .links,
+  .navbar .nav-links {
+    display: flex !important;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    width: 100%;
+    background: #ffffff;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 14px !important;
+    padding: 24px 0 28px !important;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.12);
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+    transform: translateY(-150%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+    z-index: 999;
   }
-  .hero-overlay {
-    padding: 40px 18px 44px !important;
+  .navbar .links.is-open,
+  .navbar .nav-links.is-open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
   }
-  .hero-heading {
-    font-size: clamp(1.9rem, 8vw, 2.5rem) !important;
-    letter-spacing: -1px !important;
-    line-height: 1.12 !important;
-  }
-  .hero-subtext {
-    font-size: 0.95rem !important;
-    line-height: 1.6 !important;
-  }
-  .hero-card {
-    padding: 18px 18px !important;
-  }
-  .hero-card h3 {
-    font-size: 1.18rem !important;
-  }
-  .hero-card p {
-    font-size: 0.9rem !important;
-  }
-  .btn-primary,
-  .btn-outline,
-  .hero-card-btn {
+  .navbar .links a,
+  .navbar .nav-links a {
+    font-size: 1.12rem !important;
+    font-weight: 600 !important;
+    color: #1a1a1a !important;
+    padding: 8px 20px;
     width: 100%;
     text-align: center;
-    min-height: 44px;
+    text-decoration: none;
+  }
+  .navbar .links a:hover,
+  .navbar .nav-links a:hover,
+  .navbar .nav-links a.active-link {
+    background: #fffaeb;
+    color: #1a1a1a !important;
+  }
+
+  /* 3. Sunwaves Mobile Hero: compact 480px + SIDE-BY-SIDE glass cards! */
+  .hero-section {
+    min-height: 480px !important;
+    height: auto;
+    position: relative;
+  }
+  .hero-section::before {
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.55) 75%, rgba(0, 0, 0, 0.25) 100%) !important;
+  }
+  .hero-overlay {
+    width: 100% !important;
+    padding: 36px 14px 56px !important;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+  }
+  .hero-content {
+    gap: 12px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .hero-heading {
+    font-size: clamp(1.45rem, 5.5vw, 1.95rem) !important;
+    line-height: 1.16 !important;
+    letter-spacing: -0.5px !important;
+    margin: 0 !important;
+  }
+  .hero-heading br {
+    display: none;
+  }
+  .hero-subtext {
+    font-size: clamp(0.78rem, 2.9vw, 0.9rem) !important;
+    line-height: 1.45 !important;
+    color: rgba(255, 255, 255, 0.92) !important;
+    margin: 0 !important;
+  }
+  /* Signature Sunwaves: cards stay side-by-side horizontally on mobile */
+  .hero-cards {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 8px !important;
+    height: auto !important;
+    min-height: 156px;
+    margin-top: 6px !important;
+  }
+  .hero-card {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    padding: 12px 10px !important;
+    border-radius: 10px !important;
+    border-color: #ffc700 !important;
+    min-height: 156px !important;
+  }
+  .hero-card h3 {
+    font-size: clamp(0.84rem, 3.1vw, 0.98rem) !important;
+    line-height: 1.22 !important;
+    margin: 0 !important;
+    color: #ffffff !important;
+  }
+  .hero-card p {
+    font-size: clamp(0.69rem, 2.5vw, 0.8rem) !important;
+    line-height: 1.38 !important;
+    flex: 1;
+    margin: 0 !important;
+    color: rgba(255, 255, 255, 0.88) !important;
+  }
+  .hero-card .btn-primary,
+  .hero-card .btn-outline,
+  .hero-card .hero-card-btn {
+    width: 100%;
+    padding: 8px 8px !important;
+    font-size: clamp(0.68rem, 2.4vw, 0.78rem) !important;
+    text-align: center;
+    margin-top: auto;
+    border-radius: 999px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
   }
 
-  /* Statement section */
+  /* 4. Sunwaves Mobile Statement Sheet: rounded overlapping white top! */
   .scroll-fill-section,
   .category-statement {
-    padding: 48px 18px !important;
+    background-color: #ffffff !important;
+    border-radius: 32px 32px 0 0 !important;
+    margin-top: -32px !important;
+    position: relative !important;
+    z-index: 30 !important;
+    box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.08) !important;
+    padding: 44px 20px 44px !important;
   }
   .sfs-content {
-    gap: 32px;
+    gap: 28px !important;
+    max-width: 100% !important;
   }
   .sfs-text {
-    font-size: clamp(1.38rem, 5.5vw, 1.85rem) !important;
-    line-height: 1.68 !important;
-    letter-spacing: -0.3px !important;
+    font-size: clamp(1.26rem, 4.8vw, 1.58rem) !important;
+    line-height: 1.55 !important;
+    text-align: center !important;
+    color: #1a1a1a !important;
   }
   .sfs-mark {
-    padding: 1px 10px 4px;
-    border-radius: 8px;
+    background: #ffdd66 !important;
+    color: #1a1a1a !important;
+    border-radius: 8px !important;
+    padding: 2px 10px 4px !important;
+    font-weight: 700 !important;
   }
+  /* Badges as stacked modern rounded cards (yellow/cream/charcoal palette) */
   .sfs-badges {
-    gap: 20px;
-    padding-top: 24px;
-    flex-direction: column;
-    align-items: flex-start;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    width: 100% !important;
+    max-width: 440px !important;
+    margin: 0 auto !important;
+    border-top: none !important;
+    padding-top: 4px !important;
+  }
+  .sfs-badge {
+    background: #fffaeb !important;
+    border: 1px solid rgba(26, 26, 26, 0.08) !important;
+    border-radius: 16px !important;
+    padding: 16px 20px !important;
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 16px !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03) !important;
+  }
+  .sfs-badge svg {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    color: #1a1a1a;
+    background: rgba(255, 199, 0, 0.28);
+    padding: 6px;
+    border-radius: 10px;
+    box-sizing: content-box;
+  }
+  .sfs-badge strong {
+    font-size: 0.98rem !important;
+    font-weight: 700 !important;
+    color: #1a1a1a !important;
+  }
+  .sfs-badge span {
+    font-size: 0.8rem !important;
+    color: rgba(26, 26, 26, 0.65) !important;
   }
 
-  /* Stacking cards */
-  .sc-section {
-    padding: 28px 16px 40px !important;
+  /* 5. Sunwaves Mobile Testimonials: edge-to-edge swipe carousel with peeking next card */
+  .tc-section {
+    height: auto !important;
+    overflow: hidden !important;
+    padding: 0 !important;
   }
-  .sc-header {
-    margin-bottom: 28px !important;
+  .tc-inner {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 20px !important;
+    padding: 44px 0 44px 20px !important;
   }
-  .sc-title {
-    font-size: clamp(1.85rem, 7vw, 2.4rem) !important;
+  .tc-left {
+    width: 100% !important;
+    padding-right: 20px !important;
+    box-sizing: border-box;
   }
-  .sc-card__text {
-    padding: 24px 18px 18px !important;
+  .tc-heading {
+    font-size: clamp(2rem, 6.8vw, 2.5rem) !important;
+    line-height: 1.12 !important;
+    margin-bottom: 10px !important;
   }
-  .sc-card__desc {
-    font-size: 0.94rem !important;
+  .tc-hint {
+    font-size: 0.84rem !important;
+    font-weight: 600 !important;
+    color: rgba(26, 26, 26, 0.55) !important;
   }
-  .sc-card__actions {
-    width: 100%;
+  .tc-hint::before {
+    display: none !important;
   }
-  .sc-link {
-    width: 100%;
-    justify-content: center;
-    min-height: 44px;
+  .tc-track {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 16px !important;
+    width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none;
+    padding: 6px 24px 12px 0 !important;
+    transform: none !important;
   }
-  .sc-card__visual {
-    padding: 0 16px 18px !important;
-    height: 220px !important;
+  .tc-track::-webkit-scrollbar {
+    display: none;
   }
-
-  /* Mission box & video */
-  .mission-section {
-    padding: 28px 14px !important;
-  }
-  .mission-box {
-    padding: 24px 18px !important;
+  .tc-card {
+    scroll-snap-align: start !important;
+    flex-shrink: 0 !important;
+    width: min(84vw, 340px) !important;
+    min-height: auto !important;
+    padding: 26px 22px !important;
+    gap: 18px !important;
     border-radius: 20px !important;
+    box-sizing: border-box;
   }
-  .mission-heading {
-    font-size: clamp(1.55rem, 6vw, 2.05rem) !important;
-    line-height: 1.38 !important;
+  .tc-avatar {
+    width: 56px !important;
+    height: 56px !important;
   }
-  .mission-heading-accent {
-    padding: 2px 10px 4px;
-    border-radius: 8px;
+  .tc-quote {
+    font-size: 1.05rem !important;
+    line-height: 1.55 !important;
   }
-  .mission-proof-strip {
-    padding: 16px 18px;
-    gap: 12px;
-    grid-template-columns: 1fr !important;
-  }
-  .mission-video-wrap video {
-    height: 220px !important;
+  .tc-pill {
+    font-size: 0.82rem !important;
+    padding: 10px 16px !important;
+    white-space: normal !important;
+    text-align: center !important;
+    width: 100% !important;
+    box-sizing: border-box;
   }
 
-  /* Pharmacist / Doctor / Competent Person / Licence cards */
+  /* 6. UP FSDA Portal Cards, Galleries, Tables, QR Standee */
+  .sc-section {
+    padding: 32px 16px 40px !important;
+  }
   .card {
-    padding: 20px 16px !important;
+    padding: 22px 18px !important;
     border-radius: 18px !important;
   }
   .card-title-row {
@@ -502,6 +628,45 @@ canvas {
     align-items: flex-start !important;
     gap: 10px !important;
   }
+  .med-gallery-grid {
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+  }
+  .med-photo-wrap {
+    height: 230px !important;
+  }
+  .mission-proof-strip {
+    grid-template-columns: 1fr !important;
+    padding: 18px !important;
+    gap: 12px !important;
+  }
+  .stock-toolbar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+  .search-box {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  .category-pills {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px;
+    gap: 8px;
+  }
+  .cat-pill {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+
+/* =========================================================
+   SUNWAVES EXACT SMALL PHONE FOOTER & CARDS (max-width: 640px)
+   ========================================================= */
+@media (max-width: 640px) {
   .lic-grid,
   .licence-boxes,
   .meta-list,
@@ -525,128 +690,61 @@ canvas {
     width: 112px !important;
     height: 112px !important;
   }
-  .roster-card {
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    gap: 12px !important;
-  }
+  .roster-card,
   .verify-row {
     flex-direction: column !important;
     align-items: flex-start !important;
-    gap: 4px !important;
+    gap: 8px !important;
   }
-
-  /* Featured medicines gallery */
-  .med-gallery-grid {
-    grid-template-columns: 1fr !important;
-    gap: 16px !important;
-  }
-  .med-photo-wrap {
-    height: 220px !important;
-  }
-  .med-photo-body {
-    padding: 18px 18px 20px !important;
-  }
-
-  /* Stock / Tariff / Catalogue filter toolbar & table */
-  .stock-toolbar {
-    flex-direction: column !important;
-    align-items: stretch !important;
-    gap: 12px !important;
-  }
-  .search-box {
-    width: 100% !important;
-    min-width: 0 !important;
-  }
-  .category-pills {
-    display: flex;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    padding-bottom: 6px;
-    gap: 8px;
-  }
-  .cat-pill {
-    flex-shrink: 0;
-    white-space: nowrap;
-  }
-  .table-wrap {
-    border-radius: 14px;
-  }
-  .table-wrap th,
-  .table-wrap td {
-    padding: 10px 12px !important;
-    font-size: 0.84rem !important;
-  }
-
-  /* Counter QR standee */
-  .printable-standee {
-    padding: 20px 16px !important;
-    border-radius: 18px !important;
-  }
-  .standee-head {
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    gap: 10px !important;
-  }
+  .standee-head,
   .standee-body {
     flex-direction: column !important;
     align-items: center !important;
     text-align: center !important;
-    gap: 18px !important;
+    gap: 16px !important;
   }
   .standee-qr-box {
     margin: 0 auto !important;
     max-width: 220px !important;
   }
 
-  /* Testimonials */
-  .tc-section {
-    padding: 44px 16px !important;
-  }
-  .tc-card {
-    width: 86vw !important;
-    padding: 22px !important;
-    border-radius: 22px !important;
-  }
-  .tc-quote {
-    font-size: 1.05rem !important;
-  }
-
-  /* Footer single column */
+  /* Sunwaves Mobile Footer: 1-col stack + centered bottom bar */
   .sf-inner,
   .footer-inner {
     grid-template-columns: 1fr !important;
-    padding: 40px 20px 28px !important;
-    gap: 28px !important;
+    gap: 36px !important;
+    padding: 48px 20px 36px !important;
+  }
+  .sf-brand,
+  .footer-brand {
+    flex-direction: column !important;
+    gap: 16px !important;
+  }
+  .sf-tagline,
+  .footer-tagline {
+    max-width: 100% !important;
+  }
+  .sf-address,
+  .sf-contact li,
+  .footer-address {
+    font-size: 0.92rem !important;
+    word-break: break-word;
   }
   .sf-bottom,
   .footer-bottom {
     flex-direction: column !important;
+    gap: 14px !important;
     text-align: center !important;
-    padding: 18px 20px !important;
-    gap: 10px !important;
+    padding: 20px !important;
   }
   .sf-legal {
-    justify-content: center;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 12px !important;
   }
 }
 
-/* Extra-small phones (<= 400px) */
-@media (max-width: 400px) {
-  .hero-overlay {
-    padding: 32px 14px 36px !important;
-  }
-  .tc-card {
-    width: 88vw !important;
-  }
-  .status-pill {
-    font-size: 0.72rem !important;
-    padding: 5px 10px !important;
-  }
-}
-
-/* Preserve clean print output for QR Standees */
+/* Hide hamburger in print view */
 @media print {
   .mobile-menu-btn {
     display: none !important;
