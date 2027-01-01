@@ -237,19 +237,21 @@ tbody tr:hover { background: var(--sw-cream); }
 .sc-card__actions { margin-top: 10px !important; }
 .sc-visual-box svg { width: 112px; height: 112px; }
 
-/* Crisp Bold Boxed Status Badges */
+/* Clean Minimal Status Labels (replaces loud boxed yellow pills) */
 .status-pill {
-  border-radius: 8px !important;
-  font-weight: 800 !important;
-  font-size: 0.76rem !important;
-  padding: 6px 13px !important;
-  border: 1.5px solid #1a1a1a !important;
-  box-shadow: 0 2px 0 rgba(26, 26, 26, 0.14) !important;
+  background: rgba(26, 26, 26, 0.035) !important;
+  color: #334155 !important;
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+  font-size: 0.72rem !important;
+  padding: 4px 11px !important;
+  border: 1px solid rgba(26, 26, 26, 0.12) !important;
+  box-shadow: none !important;
   letter-spacing: 0.01em;
 }
-.status-pill.warn { border-color: #d65b00 !important; }
-.status-pill.danger { border-color: #b8007a !important; }
-.status-pill.info { border-color: #0b5ed7 !important; }
+.status-pill.warn { background: #fff7ed !important; color: #b45309 !important; border-color: rgba(214, 91, 0, 0.2) !important; }
+.status-pill.danger { background: #fff0fa !important; color: #b8007a !important; border-color: rgba(184, 0, 122, 0.2) !important; }
+.status-pill.info { background: #f0f8ff !important; color: #0b5ed7 !important; border-color: rgba(11, 94, 215, 0.2) !important; }
 
 /* Exact Sunwaves Pharma 520px Stacking Card Dimensions */
 .sc-section { max-width: 1240px !important; }
