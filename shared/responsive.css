@@ -1,0 +1,654 @@
+/* Shared Mobile & Tablet Responsive System — ArogyaCare UP FSDA Portals */
+
+/* Global safety against horizontal overflow and awkward zoom */
+html {
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+body {
+  overflow-x: clip;
+}
+img,
+video,
+canvas {
+  max-width: 100%;
+}
+.mono,
+.standee-url,
+.meta-value,
+.lic-box,
+.licence-boxes > *,
+.verify-row {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Hamburger button (hidden on desktop) */
+.mobile-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(26, 26, 26, 0.14);
+  background: #ffffff;
+  color: #1a1a1a;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+.mobile-menu-btn:hover,
+.mobile-menu-btn:focus-visible {
+  background: #fffaeb;
+  border-color: #ffc700;
+  outline: none;
+}
+.mobile-menu-btn .icon-close {
+  display: none;
+}
+.mobile-menu-btn[aria-expanded="true"] .icon-open {
+  display: none;
+}
+.mobile-menu-btn[aria-expanded="true"] .icon-close {
+  display: block;
+}
+
+/* Smooth horizontal touch scroll for data tables on all viewports */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.table-wrap table {
+  min-width: 680px;
+}
+
+/* =========================================================
+   TABLET & SMALL DESKTOP (<= 1024px)
+   ========================================================= */
+@media (max-width: 1024px) {
+  .navbar-inner {
+    padding: 0 24px;
+    height: 74px;
+  }
+  .navbar {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .hero-overlay {
+    padding: 52px 32px !important;
+  }
+  .hero-section {
+    min-height: 580px;
+  }
+  .hero-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .scroll-fill-section {
+    padding: 72px 28px 64px;
+  }
+  .sc-section {
+    padding: 36px 24px 56px;
+  }
+  .sc-card__content {
+    grid-template-columns: 1.05fr 0.95fr !important;
+    height: auto !important;
+    min-height: 440px !important;
+  }
+  .sc-card__text {
+    padding: 36px 28px 36px 32px !important;
+  }
+  .sc-card__visual {
+    padding: 20px 20px 20px 0 !important;
+  }
+  .mission-section {
+    padding: 40px 24px;
+  }
+  .mission-box {
+    padding: 40px 32px 36px;
+  }
+  .mission-top,
+  .mission-video-top {
+    gap: 32px;
+  }
+  .mission-video-wrap video {
+    height: 360px;
+  }
+  .tc-section {
+    padding: 64px 0 64px 32px;
+  }
+  .tc-left {
+    width: 240px;
+  }
+  .tc-card {
+    width: 360px;
+    min-height: 320px;
+    padding: 28px;
+  }
+  .sf-inner,
+  .footer-inner {
+    padding: 56px 32px 40px;
+    gap: 36px;
+  }
+  .sf-bottom,
+  .footer-bottom {
+    padding: 18px 32px;
+  }
+  .section-container,
+  .container,
+  main {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .credentials-grid,
+  .b2b-gate-grid,
+  .standee-grid,
+  .quality-grid {
+    gap: 20px;
+  }
+  .pricing-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .doctors-grid,
+  .pharmacist-roster {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .med-photo-wrap {
+    height: 240px;
+  }
+}
+
+/* =========================================================
+   MOBILE NAVIGATION & STACKING BREAKPOINT (<= 860px)
+   ========================================================= */
+@media (max-width: 860px) {
+  /* Navbar turns into slim bar + accessible dropdown drawer */
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 0 20px !important;
+    min-height: 68px;
+    height: auto !important;
+    flex-wrap: wrap;
+  }
+  .navbar-inner {
+    width: 100%;
+    padding: 10px 0 !important;
+    height: 68px !important;
+    flex-wrap: nowrap;
+    position: relative;
+  }
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .navbar .links,
+  .navbar .nav-links {
+    display: none !important;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border-top: 1px solid rgba(26, 26, 26, 0.08);
+    border-bottom: 2px solid #ffc700;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+    padding: 8px 16px 16px !important;
+    z-index: 1050;
+  }
+  .navbar .links.is-open,
+  .navbar .nav-links.is-open {
+    display: flex !important;
+  }
+  .navbar .links a,
+  .navbar .nav-links a {
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 0.98rem !important;
+    font-weight: 600 !important;
+    color: #1a1a1a !important;
+    border-bottom: 1px solid rgba(26, 26, 26, 0.05);
+  }
+  .navbar .links a:last-child,
+  .navbar .nav-links a:last-child {
+    border-bottom: none;
+  }
+  .navbar .links a:hover,
+  .navbar .links a:active,
+  .navbar .nav-links a:hover,
+  .navbar .nav-links a:active,
+  .navbar .nav-links a.active-link {
+    background: #fffaeb;
+    color: #1a1a1a !important;
+  }
+
+  /* Unstack sticky cards so scrolling feels natural on tablets & phones */
+  .sc-card {
+    position: static !important;
+  }
+  .sc-cards {
+    gap: 22px !important;
+  }
+  .sc-card__content {
+    grid-template-columns: 1fr !important;
+    height: auto !important;
+    min-height: auto !important;
+    border-radius: 22px !important;
+  }
+  .sc-card__text {
+    padding: 28px 24px 20px !important;
+    gap: 14px !important;
+  }
+  .sc-card__tag {
+    margin-bottom: 8px !important;
+  }
+  .sc-card__title {
+    font-size: clamp(1.55rem, 4.5vw, 2.1rem) !important;
+    letter-spacing: -0.6px !important;
+    margin-bottom: 6px !important;
+  }
+  .sc-card__visual {
+    padding: 0 20px 22px !important;
+    height: 260px !important;
+  }
+  .sc-visual-box {
+    border-radius: 18px !important;
+  }
+
+  /* Collapse 2-column grids cleanly */
+  .mission-top,
+  .mission-video-top,
+  .credentials-grid,
+  .b2b-gate-grid,
+  .standee-grid,
+  .hero-grid,
+  .form-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .mission-body {
+    padding-top: 0 !important;
+  }
+  .mission-video-wrap video {
+    height: 300px;
+  }
+
+  /* Hero stacking */
+  .hero-cards {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+  }
+  .hero-card {
+    min-height: auto !important;
+  }
+
+  /* Testimonials horizontal swipe */
+  .tc-section {
+    padding: 56px 20px !important;
+  }
+  .tc-inner {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 24px !important;
+  }
+  .tc-left {
+    width: 100% !important;
+  }
+  .tc-track {
+    padding: 8px 4px 16px 0 !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+  }
+  .tc-card {
+    width: 80vw !important;
+    max-width: 360px !important;
+    min-height: 280px !important;
+    padding: 26px !important;
+  }
+
+  /* Footer tablet 2-col */
+  .sf-inner,
+  .footer-inner {
+    grid-template-columns: 1fr 1fr !important;
+    padding: 48px 24px 36px !important;
+    gap: 32px !important;
+  }
+  .sf-brand,
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+/* =========================================================
+   PHONES (<= 640px)
+   ========================================================= */
+@media (max-width: 640px) {
+  /* Announcement bar & top compliance strip */
+  .uppersection {
+    padding: 10px 14px;
+    min-height: auto;
+  }
+  .uppersection h5 {
+    font-size: 0.84rem;
+    line-height: 1.5;
+  }
+  .uppersection span {
+    padding: 2px 8px;
+    margin: 2px 2px;
+    font-size: 0.8rem;
+  }
+  .compliance-strip {
+    padding: 10px 14px;
+    font-size: 0.8rem;
+    min-height: auto;
+  }
+  .compliance-strip-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .strip-badges {
+    gap: 6px;
+  }
+  .badge-live {
+    font-size: 0.72rem;
+    padding: 3px 9px;
+  }
+
+  /* Navbar */
+  .navbar {
+    padding: 0 16px !important;
+    min-height: 64px;
+  }
+  .navbar-inner {
+    height: 64px !important;
+  }
+  .brand-text,
+  .brand-title {
+    font-size: 1.2rem !important;
+  }
+
+  /* Hero */
+  .hero-section {
+    min-height: auto !important;
+  }
+  .hero-overlay {
+    padding: 40px 18px 44px !important;
+  }
+  .hero-heading {
+    font-size: clamp(1.9rem, 8vw, 2.5rem) !important;
+    letter-spacing: -1px !important;
+    line-height: 1.12 !important;
+  }
+  .hero-subtext {
+    font-size: 0.95rem !important;
+    line-height: 1.6 !important;
+  }
+  .hero-card {
+    padding: 18px 18px !important;
+  }
+  .hero-card h3 {
+    font-size: 1.18rem !important;
+  }
+  .hero-card p {
+    font-size: 0.9rem !important;
+  }
+  .btn-primary,
+  .btn-outline,
+  .hero-card-btn {
+    width: 100%;
+    text-align: center;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Statement section */
+  .scroll-fill-section,
+  .category-statement {
+    padding: 48px 18px !important;
+  }
+  .sfs-content {
+    gap: 32px;
+  }
+  .sfs-text {
+    font-size: clamp(1.38rem, 5.5vw, 1.85rem) !important;
+    line-height: 1.68 !important;
+    letter-spacing: -0.3px !important;
+  }
+  .sfs-mark {
+    padding: 1px 10px 4px;
+    border-radius: 8px;
+  }
+  .sfs-badges {
+    gap: 20px;
+    padding-top: 24px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Stacking cards */
+  .sc-section {
+    padding: 28px 16px 40px !important;
+  }
+  .sc-header {
+    margin-bottom: 28px !important;
+  }
+  .sc-title {
+    font-size: clamp(1.85rem, 7vw, 2.4rem) !important;
+  }
+  .sc-card__text {
+    padding: 24px 18px 18px !important;
+  }
+  .sc-card__desc {
+    font-size: 0.94rem !important;
+  }
+  .sc-card__actions {
+    width: 100%;
+  }
+  .sc-link {
+    width: 100%;
+    justify-content: center;
+    min-height: 44px;
+  }
+  .sc-card__visual {
+    padding: 0 16px 18px !important;
+    height: 220px !important;
+  }
+
+  /* Mission box & video */
+  .mission-section {
+    padding: 28px 14px !important;
+  }
+  .mission-box {
+    padding: 24px 18px !important;
+    border-radius: 20px !important;
+  }
+  .mission-heading {
+    font-size: clamp(1.55rem, 6vw, 2.05rem) !important;
+    line-height: 1.38 !important;
+  }
+  .mission-heading-accent {
+    padding: 2px 10px 4px;
+    border-radius: 8px;
+  }
+  .mission-proof-strip {
+    padding: 16px 18px;
+    gap: 12px;
+    grid-template-columns: 1fr !important;
+  }
+  .mission-video-wrap video {
+    height: 220px !important;
+  }
+
+  /* Pharmacist / Doctor / Competent Person / Licence cards */
+  .card {
+    padding: 20px 16px !important;
+    border-radius: 18px !important;
+  }
+  .card-title-row {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+  }
+  .lic-grid,
+  .licence-boxes,
+  .meta-list,
+  .reg-meta-grid,
+  .pricing-kpi-grid,
+  .doctors-grid,
+  .pharmacist-roster,
+  .quality-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .pharmacist-profile,
+  .competent-flex {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 16px !important;
+  }
+  .pharmacist-photo-wrap,
+  .pharmacist-photo,
+  .comp-photo,
+  .doc-photo {
+    width: 112px !important;
+    height: 112px !important;
+  }
+  .roster-card {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+  }
+  .verify-row {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 4px !important;
+  }
+
+  /* Featured medicines gallery */
+  .med-gallery-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+  .med-photo-wrap {
+    height: 220px !important;
+  }
+  .med-photo-body {
+    padding: 18px 18px 20px !important;
+  }
+
+  /* Stock / Tariff / Catalogue filter toolbar & table */
+  .stock-toolbar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+  .search-box {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  .category-pills {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px;
+    gap: 8px;
+  }
+  .cat-pill {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .table-wrap {
+    border-radius: 14px;
+  }
+  .table-wrap th,
+  .table-wrap td {
+    padding: 10px 12px !important;
+    font-size: 0.84rem !important;
+  }
+
+  /* Counter QR standee */
+  .printable-standee {
+    padding: 20px 16px !important;
+    border-radius: 18px !important;
+  }
+  .standee-head {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+  }
+  .standee-body {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 18px !important;
+  }
+  .standee-qr-box {
+    margin: 0 auto !important;
+    max-width: 220px !important;
+  }
+
+  /* Testimonials */
+  .tc-section {
+    padding: 44px 16px !important;
+  }
+  .tc-card {
+    width: 86vw !important;
+    padding: 22px !important;
+    border-radius: 22px !important;
+  }
+  .tc-quote {
+    font-size: 1.05rem !important;
+  }
+
+  /* Footer single column */
+  .sf-inner,
+  .footer-inner {
+    grid-template-columns: 1fr !important;
+    padding: 40px 20px 28px !important;
+    gap: 28px !important;
+  }
+  .sf-bottom,
+  .footer-bottom {
+    flex-direction: column !important;
+    text-align: center !important;
+    padding: 18px 20px !important;
+    gap: 10px !important;
+  }
+  .sf-legal {
+    justify-content: center;
+  }
+}
+
+/* Extra-small phones (<= 400px) */
+@media (max-width: 400px) {
+  .hero-overlay {
+    padding: 32px 14px 36px !important;
+  }
+  .tc-card {
+    width: 88vw !important;
+  }
+  .status-pill {
+    font-size: 0.72rem !important;
+    padding: 5px 10px !important;
+  }
+}
+
+/* Preserve clean print output for QR Standees */
+@media print {
+  .mobile-menu-btn {
+    display: none !important;
+  }
+}
