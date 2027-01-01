@@ -434,35 +434,53 @@ canvas {
     scroll-margin-top: 70px;
   }
 
-  /* 1. Announcement / Compliance Bar */
+  /* 1. Announcement / Compliance Bar (sleek single-row mobile strip) */
   .uppersection {
-    padding: 10px 14px;
+    padding: 7px 12px;
     min-height: auto;
   }
   .uppersection h5 {
-    font-size: clamp(0.82rem, 3vw, 0.95rem);
-    line-height: 1.48;
+    font-size: 0.74rem;
+    line-height: 1.35;
   }
   .uppersection span {
-    padding: 3px 8px;
-    margin: 2px 2px;
+    padding: 1px 6px;
+    margin: 0 2px;
+    font-size: 0.72rem;
   }
   .compliance-strip {
-    padding: 10px 16px;
-    min-height: auto;
-    font-size: 0.8rem;
+    padding: 6px 12px !important;
+    min-height: auto !important;
+    font-size: 0.72rem !important;
+    line-height: 1.25 !important;
   }
   .compliance-strip-inner {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+  }
+  .compliance-strip-inner > div:first-child,
+  .compliance-strip-inner > span:first-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .strip-badges {
-    gap: 6px;
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+    flex-shrink: 0;
   }
-  .badge-live {
-    font-size: 0.72rem;
-    padding: 3px 9px;
+  .compliance-strip .badge-live {
+    display: none !important;
+  }
+  .compliance-strip a {
+    padding: 3px 9px !important;
+    font-size: 0.7rem !important;
+    white-space: nowrap;
+    border-radius: 6px !important;
   }
 
   /* 2. Sunwaves Mobile Navbar: 70px, logo left, centered title, animated hamburger + slide-down menu */
