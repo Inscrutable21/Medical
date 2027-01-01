@@ -7,7 +7,7 @@
   var STORAGE_KEY_PHOTO = "upfsda_retail_pharmacist_photo_v1";
 
   var defaultProfile = {
-    storeName: "Sunwaves MedCare Chemist",
+    storeName: "ArogyaCare Chemist",
     form20: "UP32-20-2024-008419",
     form21: "UP32-21-2024-008420",
     holder: "Rajeshwar Prasad Verma (Proprietor)",
@@ -16,7 +16,7 @@
     pharmacistName: "Ananya Sharma",
     pharmacistQual: "Bachelor of Pharmacy (B.Pharm)",
     pharmacistReg: "UPPC-REG-094812",
-    publicUrl: "https://sunwavesmedcare.upfsda-portal.in/stock.html"
+    publicUrl: "https://arogyacarechemist.upfsda-portal.in/stock.html"
   };
 
   var defaultStock = [

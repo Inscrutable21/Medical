@@ -1,6 +1,6 @@
 brand_name,generic_name,manufacturer,category,pack_size,ptr,ptc,mrp,stock_qty,stock_status
-SunPoly-B 500000 IU Injection,Polymyxin B Sulphate 500000 IU Lyophilized,Sunwaves Sterile Formulations (WHO-GMP),Critical Care Injectables,1 Single-Dose Vial,485.00,560.00,1450.00,42,In Stock
-ColistiWave 1 MIU Injection,Colistimethate Sodium 1000000 IU,Sunwaves Sterile Formulations (WHO-GMP),Critical Care Injectables,1 Vial + Diluent,310.00,365.00,980.00,55,In Stock
+SunPoly-B 500000 IU Injection,Polymyxin B Sulphate 500000 IU Lyophilized,ArogyaCare Sterile Formulations (WHO-GMP),Critical Care Injectables,1 Single-Dose Vial,485.00,560.00,1450.00,42,In Stock
+ColistiWave 1 MIU Injection,Colistimethate Sodium 1000000 IU,ArogyaCare Sterile Formulations (WHO-GMP),Critical Care Injectables,1 Vial + Diluent,310.00,365.00,980.00,55,In Stock
 MeroSun 1g IV Injection,Meropenem Trihydrate IP 1000mg,Cipla Critical Care Ltd,Critical Care Injectables,1 Glass Vial (20ml),420.00,490.00,1120.00,84,In Stock
 TerliPress 1mg Injection,Terlipressin Acetate 1mg/10ml,Sun Pharmaceutical Industries,ICU & Cardiac,10ml Ampoule,390.00,455.00,1050.00,28,In Stock
 PantoWave 40mg IV,Pantoprazole Sodium 40mg Sterile Powder,Alkem Hospital Division,GI & Ward Injectables,1 Vial + 10ml NaCl,22.50,28.00,54.80,240,In Stock

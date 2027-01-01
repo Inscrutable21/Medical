@@ -7,18 +7,18 @@
   var KEY_PHOTO = "upfsda_hosp_chief_photo_v1";
 
   var defaultProfile = {
-    hospName: "Sunwaves Super-Specialty Hospital Pharmacy",
-    entity: "Sunwaves Healthcare Pvt. Ltd. (CEA Reg: UP-LKO-CEA-0419)",
+    hospName: "ArogyaCare Super-Specialty Hospital Pharmacy",
+    entity: "ArogyaCare Healthcare Pvt. Ltd. (CEA Reg: UP-LKO-CEA-0419)",
     licences: "UP32-20-HOSP-01942 / UP32-21-HOSP-01943",
     address: "Ground Floor, IPD Atrium Block, Sector-B, Kanpur Road, Lucknow, UP - 226012",
     chiefPharm: "Dr. Siddharth Mishra (Pharm.D)",
     chiefReg: "UPPC-REG-078310",
-    publicUrl: "https://pharmacy.sunwaveshospital-up.in/stock.html"
+    publicUrl: "https://pharmacy.arogyacarehospital-up.in/stock.html"
   };
 
   var defaultStock = [
-    { brand_name: "SunPoly-B 500000 IU Injection", generic_name: "Polymyxin B Sulphate 500000 IU Lyophilized", manufacturer: "Sunwaves Sterile Formulations (WHO-GMP)", category: "Critical Care Injectables", pack_size: "1 Single-Dose Vial", ptr: 485.00, ptc: 560.00, mrp: 1450.00, stock_qty: 42, stock_status: "In Stock" },
-    { brand_name: "ColistiWave 1 MIU Injection", generic_name: "Colistimethate Sodium 1000000 IU", manufacturer: "Sunwaves Sterile Formulations (WHO-GMP)", category: "Critical Care Injectables", pack_size: "1 Vial + Diluent", ptr: 310.00, ptc: 365.00, mrp: 980.00, stock_qty: 55, stock_status: "In Stock" },
+    { brand_name: "SunPoly-B 500000 IU Injection", generic_name: "Polymyxin B Sulphate 500000 IU Lyophilized", manufacturer: "ArogyaCare Sterile Formulations (WHO-GMP)", category: "Critical Care Injectables", pack_size: "1 Single-Dose Vial", ptr: 485.00, ptc: 560.00, mrp: 1450.00, stock_qty: 42, stock_status: "In Stock" },
+    { brand_name: "ColistiWave 1 MIU Injection", generic_name: "Colistimethate Sodium 1000000 IU", manufacturer: "ArogyaCare Sterile Formulations (WHO-GMP)", category: "Critical Care Injectables", pack_size: "1 Vial + Diluent", ptr: 310.00, ptc: 365.00, mrp: 980.00, stock_qty: 55, stock_status: "In Stock" },
     { brand_name: "MeroSun 1g IV Injection", generic_name: "Meropenem Trihydrate IP 1000mg", manufacturer: "Cipla Critical Care Ltd", category: "Critical Care Injectables", pack_size: "1 Glass Vial (20ml)", ptr: 420.00, ptc: 490.00, mrp: 1120.00, stock_qty: 84, stock_status: "In Stock" },
     { brand_name: "TerliPress 1mg Injection", generic_name: "Terlipressin Acetate 1mg/10ml", manufacturer: "Sun Pharmaceutical Industries", category: "ICU & Cardiac", pack_size: "10ml Ampoule", ptr: 390.00, ptc: 455.00, mrp: 1050.00, stock_qty: 28, stock_status: "In Stock" },
     { brand_name: "PantoWave 40mg IV", generic_name: "Pantoprazole Sodium 40mg Sterile Powder", manufacturer: "Alkem Hospital Division", category: "GI & Ward Injectables", pack_size: "1 Vial + 10ml NaCl", ptr: 22.50, ptc: 28.00, mrp: 54.80, stock_qty: 240, stock_status: "In Stock" },

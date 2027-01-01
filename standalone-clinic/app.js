@@ -6,7 +6,7 @@
   var KEY_PHOTO = "upcea_clinic_doc_photo_v1";
 
   var defaultProfile = {
-    clinicName: "Sunwaves Polyclinic & Day-Care Center",
+    clinicName: "ArogyaCare Polyclinic & Day-Care Center",
     ceaReg: "UP-LKO-CEA-2025-08814",
     nivesh: "NM-UP32-CLINIC-7741",
     bmw: "UPPCB-CBWTF-LKO-3319",
@@ -14,7 +14,7 @@
     director: "Dr. Raghavendra Pratap",
     directorQual: "MBBS, MD (Internal Medicine) — KGMU",
     directorReg: "UP-MC-54129",
-    publicUrl: "https://clinic.sunwaveshealth-up.in/tariff.html"
+    publicUrl: "https://clinic.arogyacare-up.in/tariff.html"
   };
 
   var defaultTariffs = [

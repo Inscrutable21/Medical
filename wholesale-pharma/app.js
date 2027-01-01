@@ -6,26 +6,26 @@
   var KEY_PHOTO = "upfsda_wholesale_comp_photo_v1";
 
   var defaultProfile = {
-    firmName: "Sunwaves Pharma Institutional Distributors",
+    firmName: "ArogyaCare Pharma Distributors",
     form20B: "UP32-20B-2024-011890",
     form21B: "UP32-21B-2024-011891",
     gstin: "09AABCS9481K1Z6",
     address: "Plot C-42, Pharma Logistics Park, Transport Nagar, Lucknow, UP - 226012",
     competent: "Mahendra Kumar Nigam",
     compId: "UPFSDA-CP-32-04918",
-    publicUrl: "https://b2b.sunwavespharma-up.in/catalogue.html"
+    publicUrl: "https://b2b.arogyacarepharma-up.in/catalogue.html"
   };
 
   var defaultCatalog = [
-    { brand_name: "SunCef-1000 Sterile IV/IM", generic_name: "Ceftriaxone Sodium IP 1000mg", manufacturer: "Sunwaves Sterile Formulations (WHO-GMP)", category: "Sterile Injectables", case_pack: "Box of 20 Vials", batch_no: "SW26-CF19", expiry: "Nov 2028", hsn_gst: "3004 / 12%", ptr: 42.50, mrp: 67.85, stock_status: "Ready Stock (640 Vials)" },
-    { brand_name: "SunMero-1g Lyophilized Vial", generic_name: "Meropenem Trihydrate IP 1000mg", manufacturer: "Sunwaves Sterile Formulations (WHO-GMP)", category: "Sterile Injectables", case_pack: "Box of 10 Vials", batch_no: "SW26-MR08", expiry: "Sep 2028", hsn_gst: "3004 / 12%", ptr: 420.00, mrp: 1120.00, stock_status: "Ready Stock (310 Vials)" },
-    { brand_name: "SunTazo-4.5g IV Injection", generic_name: "Piperacillin 4g + Tazobactam 500mg", manufacturer: "Sunwaves Sterile Formulations (WHO-GMP)", category: "Sterile Injectables", case_pack: "Box of 10 Vials", batch_no: "SW26-TZ44", expiry: "Dec 2028", hsn_gst: "3004 / 12%", ptr: 165.00, mrp: 462.00, stock_status: "Ready Stock (520 Vials)" },
-    { brand_name: "SunPanto-40 IV Vial", generic_name: "Pantoprazole Sodium IP 40mg", manufacturer: "Sunwaves Sterile Formulations (WHO-GMP)", category: "Sterile Injectables", case_pack: "Box of 25 Vials", batch_no: "SW26-PN12", expiry: "Oct 2028", hsn_gst: "3004 / 12%", ptr: 22.50, mrp: 54.80, stock_status: "Ready Stock (1200 Vials)" },
-    { brand_name: "SunAmika-500 Injection", generic_name: "Amikacin Sulphate IP 500mg/2ml", manufacturer: "Sunwaves Sterile Formulations (WHO-GMP)", category: "Sterile Injectables", case_pack: "Tray of 25 Vials", batch_no: "SW26-AM31", expiry: "Jan 2029", hsn_gst: "3004 / 12%", ptr: 38.00, mrp: 104.00, stock_status: "Ready Stock (850 Vials)" },
+    { brand_name: "SunCef-1000 Sterile IV/IM", generic_name: "Ceftriaxone Sodium IP 1000mg", manufacturer: "ArogyaCare Sterile Formulations (WHO-GMP)", category: "Sterile Injectables", case_pack: "Box of 20 Vials", batch_no: "SW26-CF19", expiry: "Nov 2028", hsn_gst: "3004 / 12%", ptr: 42.50, mrp: 67.85, stock_status: "Ready Stock (640 Vials)" },
+    { brand_name: "SunMero-1g Lyophilized Vial", generic_name: "Meropenem Trihydrate IP 1000mg", manufacturer: "ArogyaCare Sterile Formulations (WHO-GMP)", category: "Sterile Injectables", case_pack: "Box of 10 Vials", batch_no: "SW26-MR08", expiry: "Sep 2028", hsn_gst: "3004 / 12%", ptr: 420.00, mrp: 1120.00, stock_status: "Ready Stock (310 Vials)" },
+    { brand_name: "SunTazo-4.5g IV Injection", generic_name: "Piperacillin 4g + Tazobactam 500mg", manufacturer: "ArogyaCare Sterile Formulations (WHO-GMP)", category: "Sterile Injectables", case_pack: "Box of 10 Vials", batch_no: "SW26-TZ44", expiry: "Dec 2028", hsn_gst: "3004 / 12%", ptr: 165.00, mrp: 462.00, stock_status: "Ready Stock (520 Vials)" },
+    { brand_name: "SunPanto-40 IV Vial", generic_name: "Pantoprazole Sodium IP 40mg", manufacturer: "ArogyaCare Sterile Formulations (WHO-GMP)", category: "Sterile Injectables", case_pack: "Box of 25 Vials", batch_no: "SW26-PN12", expiry: "Oct 2028", hsn_gst: "3004 / 12%", ptr: 22.50, mrp: 54.80, stock_status: "Ready Stock (1200 Vials)" },
+    { brand_name: "SunAmika-500 Injection", generic_name: "Amikacin Sulphate IP 500mg/2ml", manufacturer: "ArogyaCare Sterile Formulations (WHO-GMP)", category: "Sterile Injectables", case_pack: "Tray of 25 Vials", batch_no: "SW26-AM31", expiry: "Jan 2029", hsn_gst: "3004 / 12%", ptr: 38.00, mrp: 104.00, stock_status: "Ready Stock (850 Vials)" },
     { brand_name: "GlargiWave 100IU/ml Cartridge", generic_name: "Insulin Glargine r-DNA 100IU/ml", manufacturer: "Biocon Biologics (WHO-GMP)", category: "Cold-Chain (2-8°C)", case_pack: "Pack of 5 Cartridges", batch_no: "BC26-GL77", expiry: "Jun 2028", hsn_gst: "3004 / 5%", ptr: 490.00, mrp: 684.00, stock_status: "Cold-Room (145 Packs)" },
     { brand_name: "HepariSun 25000 IU Vial", generic_name: "Heparin Sodium Injection IP 25000 IU/5ml", manufacturer: "Gland Pharma Ltd (WHO-GMP)", category: "Cold-Chain (2-8°C)", case_pack: "Box of 10 Vials", batch_no: "GP26-HP04", expiry: "Aug 2028", hsn_gst: "3004 / 12%", ptr: 218.00, mrp: 378.00, stock_status: "Cold-Room (220 Vials)" },
     { brand_name: "NormoSaline 0.9% IV 500ml", generic_name: "Sodium Chloride Injection IP 0.9% w/v", manufacturer: "Fresenius Kabi India", category: "IV Infusions", case_pack: "Carton of 24 Bottles", batch_no: "FK26-NS92", expiry: "Feb 2029", hsn_gst: "3004 / 12%", ptr: 21.00, mrp: 38.50, stock_status: "Ready Stock (96 Cartons)" },
-    { brand_name: "ParaWave IV 100ml Infusion", generic_name: "Paracetamol Infusion IP 1000mg/100ml", manufacturer: "Sunwaves Sterile Formulations (WHO-GMP)", category: "IV Infusions", case_pack: "Carton of 20 Bottles", batch_no: "SW26-PR63", expiry: "Dec 2028", hsn_gst: "3004 / 12%", ptr: 48.00, mrp: 148.00, stock_status: "Ready Stock (68 Cartons)" },
+    { brand_name: "ParaWave IV 100ml Infusion", generic_name: "Paracetamol Infusion IP 1000mg/100ml", manufacturer: "ArogyaCare Sterile Formulations (WHO-GMP)", category: "IV Infusions", case_pack: "Carton of 20 Bottles", batch_no: "SW26-PR63", expiry: "Dec 2028", hsn_gst: "3004 / 12%", ptr: 48.00, mrp: 148.00, stock_status: "Ready Stock (68 Cartons)" },
     { brand_name: "AzithroWave 500 Institutional Pack", generic_name: "Azithromycin Dihydrate IP 500mg", manufacturer: "Alembic Pharmaceuticals", category: "Hospital Oral Solids", case_pack: "Box of 10x5 Strips", batch_no: "AL26-AZ15", expiry: "Nov 2028", hsn_gst: "3004 / 12%", ptr: 94.00, mrp: 132.40, stock_status: "Ready Stock (140 Boxes)" }
   ];
 
