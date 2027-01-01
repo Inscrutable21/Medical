@@ -13,7 +13,9 @@
     address: "Plot C-42, Pharma Logistics Park, Transport Nagar, Lucknow, UP - 226012",
     competent: "Mahendra Kumar Nigam",
     compId: "UPFSDA-CP-32-04918",
-    publicUrl: "https://b2b.arogyacarepharma-up.in/catalogue.html"
+    publicUrl: /^https?:/.test(window.location.protocol)
+      ? new URL("./catalogue.html", window.location.href).href
+      : "https://medical-ivory-phi.vercel.app/wholesale-pharma/catalogue.html"
   };
 
   var defaultCatalog = [
@@ -71,7 +73,7 @@
     if (window.PharmaQR) {
       var s = $("standeeQrContainer");
       var h = $("heroQrContainer");
-      if (s) s.innerHTML = window.PharmaQR.renderSvg(u, { darkColor: "#1a1a1a", margin: 2 });
+      if (s) s.innerHTML = window.PharmaQR.renderSvg(u, { darkColor: "#1a1a1a", margin: 4 });
       if (h) h.innerHTML = window.PharmaQR.renderSvg(u, { darkColor: "#1a1a1a", margin: 1 });
     }
   }

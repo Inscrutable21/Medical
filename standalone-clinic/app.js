@@ -14,7 +14,9 @@
     director: "Dr. Raghavendra Pratap",
     directorQual: "MBBS, MD (Internal Medicine) — KGMU",
     directorReg: "UP-MC-54129",
-    publicUrl: "https://clinic.arogyacare-up.in/tariff.html"
+    publicUrl: /^https?:/.test(window.location.protocol)
+      ? new URL("./tariff.html", window.location.href).href
+      : "https://medical-ivory-phi.vercel.app/standalone-clinic/tariff.html"
   };
 
   var defaultTariffs = [
@@ -72,7 +74,7 @@
     if (window.PharmaQR) {
       var s = $("standeeQrContainer");
       var h = $("heroQrContainer");
-      if (s) s.innerHTML = window.PharmaQR.renderSvg(u, { darkColor: "#1a1a1a", margin: 2 });
+      if (s) s.innerHTML = window.PharmaQR.renderSvg(u, { darkColor: "#1a1a1a", margin: 4 });
       if (h) h.innerHTML = window.PharmaQR.renderSvg(u, { darkColor: "#1a1a1a", margin: 1 });
     }
   }

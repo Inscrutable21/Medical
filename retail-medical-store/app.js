@@ -16,7 +16,9 @@
     pharmacistName: "Ananya Sharma",
     pharmacistQual: "Bachelor of Pharmacy (B.Pharm)",
     pharmacistReg: "UPPC-REG-094812",
-    publicUrl: "https://arogyacarechemist.upfsda-portal.in/stock.html"
+    publicUrl: /^https?:/.test(window.location.protocol)
+      ? new URL("./stock.html", window.location.href).href
+      : "https://medical-ivory-phi.vercel.app/retail-medical-store/stock.html"
   };
 
   var defaultStock = [
@@ -119,7 +121,7 @@
     if (window.PharmaQR) {
       var s = $("standeeQrContainer");
       var h = $("heroQrContainer");
-      if (s) s.innerHTML = window.PharmaQR.renderSvg(target, { darkColor: "#1a1a1a", margin: 2 });
+      if (s) s.innerHTML = window.PharmaQR.renderSvg(target, { darkColor: "#1a1a1a", margin: 4 });
       if (h) h.innerHTML = window.PharmaQR.renderSvg(target, { darkColor: "#1a1a1a", margin: 1 });
     }
   }

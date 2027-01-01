@@ -13,7 +13,9 @@
     address: "Ground Floor, IPD Atrium Block, Sector-B, Kanpur Road, Lucknow, UP - 226012",
     chiefPharm: "Dr. Siddharth Mishra (Pharm.D)",
     chiefReg: "UPPC-REG-078310",
-    publicUrl: "https://pharmacy.arogyacarehospital-up.in/stock.html"
+    publicUrl: /^https?:/.test(window.location.protocol)
+      ? new URL("./stock.html", window.location.href).href
+      : "https://medical-ivory-phi.vercel.app/hospital-clinic-pharmacy/stock.html"
   };
 
   var defaultStock = [
@@ -93,7 +95,7 @@
     if (window.PharmaQR) {
       var s = $("standeeQrContainer");
       var h = $("heroQrContainer");
-      if (s) s.innerHTML = window.PharmaQR.renderSvg(u, { darkColor: "#1a1a1a", margin: 2 });
+      if (s) s.innerHTML = window.PharmaQR.renderSvg(u, { darkColor: "#1a1a1a", margin: 4 });
       if (h) h.innerHTML = window.PharmaQR.renderSvg(u, { darkColor: "#1a1a1a", margin: 1 });
     }
   }
