@@ -250,3 +250,43 @@ tbody tr:hover { background: var(--sw-cream); }
 .status-pill.warn { border-color: #d65b00 !important; }
 .status-pill.danger { border-color: #b8007a !important; }
 .status-pill.info { border-color: #0b5ed7 !important; }
+
+/* Exact Sunwaves Pharma 520px Stacking Card Dimensions */
+.sc-section { max-width: 1240px !important; }
+.sc-card__content {
+  height: 520px !important;
+  min-height: 520px !important;
+  grid-template-columns: 1.15fr 0.85fr !important;
+  border-radius: 28px !important;
+}
+.sc-card__text {
+  padding: 52px 44px 48px 52px !important;
+  justify-content: center !important;
+  gap: 20px !important;
+}
+.sc-card__title {
+  font-size: clamp(2rem, 2.8vw, 2.65rem) !important;
+  line-height: 1.14 !important;
+  letter-spacing: -1.1px !important;
+}
+.sc-card__desc {
+  font-size: 1.04rem !important;
+  line-height: 1.65 !important;
+  max-width: 470px !important;
+}
+.sc-card__actions {
+  margin-top: 22px !important;
+}
+.sc-card__visual {
+  padding: 24px 24px 24px 0 !important;
+  height: 100% !important;
+}
+.sc-visual-box {
+  height: 100% !important;
+  border-radius: 24px !important;
+}
+@media (max-width: 900px) {
+  .sc-card__content { height: auto !important; min-height: auto !important; grid-template-columns: 1fr !important; }
+  .sc-card__text { padding: 32px 24px 24px !important; }
+  .sc-card__visual { padding: 0 22px 24px !important; height: 260px !important; }
+}
