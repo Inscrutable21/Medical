@@ -183,65 +183,234 @@ canvas {
     object-position: center 85%;
   }
 
-  /* Collapse 2-column UP FSDA compliance cards */
-  .credentials-grid,
+  /* Collapse 2-column non-credential grids */
   .b2b-gate-grid,
   .standee-grid,
   .hero-grid,
   .form-grid {
     grid-template-columns: 1fr !important;
   }
-
-  /* Unstack sticky cards on tablet/mobile */
-  .sc-card {
-    position: static !important;
+  .credentials-grid {
+    grid-template-columns: 1fr !important;
   }
+
+  /* STICKY STACKING CARDS ON TABLET & MOBILE (animated depth stack, compact height) */
+  .sc-card {
+    position: sticky !important;
+    top: 82px !important;
+    z-index: 1;
+  }
+  .sc-card:nth-child(2) { top: 92px !important; z-index: 2; }
+  .sc-card:nth-child(3) { top: 102px !important; z-index: 3; }
+  .sc-card:nth-child(4) { top: 112px !important; z-index: 4; }
   .sc-cards {
-    gap: 20px !important;
+    gap: 24px !important;
+    padding-bottom: 12px !important;
   }
   .sc-card__content {
     grid-template-columns: 1fr !important;
     height: auto !important;
     min-height: auto !important;
     border-radius: 22px !important;
+    transform-origin: 50% 0% !important;
+    will-change: transform;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.09) !important;
   }
   .sc-card__text {
-    padding: 28px 22px 24px !important;
-    gap: 12px !important;
+    padding: 22px 20px 14px !important;
+    gap: 8px !important;
   }
   .sc-card__tag {
-    margin-bottom: 14px !important;
-    padding: 5px 14px !important;
+    margin-bottom: 6px !important;
+    padding: 4px 12px !important;
+    font-size: 0.68rem !important;
   }
   .sc-card__title {
-    font-size: clamp(1.4rem, 6vw, 1.85rem) !important;
-    margin-bottom: 10px !important;
-    letter-spacing: -0.5px !important;
+    font-size: clamp(1.32rem, 5.2vw, 1.75rem) !important;
+    margin-bottom: 4px !important;
+    letter-spacing: -0.4px !important;
+    line-height: 1.18 !important;
   }
   .sc-card__desc {
-    font-size: 0.96rem !important;
-    line-height: 1.6 !important;
-    margin-bottom: 18px !important;
+    font-size: 0.9rem !important;
+    line-height: 1.48 !important;
+    margin-bottom: 10px !important;
   }
   .sc-card__actions {
-    flex-direction: column !important;
-    align-items: stretch !important;
-    gap: 10px !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 8px !important;
     width: 100% !important;
-    margin-top: 8px !important;
+    margin-top: 4px !important;
   }
   .sc-link {
-    width: 100% !important;
+    flex: 1 1 auto !important;
+    min-width: 140px;
     justify-content: center !important;
-    padding: 12px 18px !important;
+    padding: 10px 14px !important;
+    font-size: 0.84rem !important;
+    border-radius: 12px !important;
   }
   .sc-card__visual {
-    height: 260px !important;
-    padding: 0 20px 24px !important;
+    height: 185px !important;
+    padding: 0 16px 16px !important;
   }
   .sc-visual-box,
   .sc-visual-box img {
-    border-radius: 18px !important;
+    border-radius: 16px !important;
+  }
+}
+
+/* Segmented Licence / Credentials Tabs (hidden on desktop, active on mobile <= 768px) */
+.cred-mobile-tabs {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .cred-mobile-tabs {
+    display: flex;
+    gap: 6px;
+    background: #f0ece4;
+    padding: 5px;
+    border-radius: 14px;
+    margin-bottom: 14px;
+  }
+  .cred-tab-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: #4b5563;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 9px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    white-space: nowrap;
+  }
+  .cred-tab-btn.is-active {
+    background: #ffc700;
+    color: #1a1a1a;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+  .credentials-grid.has-mobile-tabs > .card {
+    display: none;
+  }
+  .credentials-grid.has-mobile-tabs > .card.is-tab-active {
+    display: flex !important;
+    flex-direction: column;
+  }
+  /* Compact licence section spacing on mobile */
+  #credentials .mission-video-top,
+  #registration .mission-video-top {
+    gap: 12px !important;
+    margin-bottom: 14px !important;
+  }
+  #credentials .mission-video-copy,
+  #registration .mission-video-copy {
+    font-size: 0.88rem !important;
+    line-height: 1.5 !important;
+  }
+  #credentials .card,
+  #registration .card {
+    padding: 16px 14px !important;
+    border-radius: 16px !important;
+  }
+  #credentials .card-title-row,
+  #registration .card-title-row {
+    margin-bottom: 12px !important;
+    gap: 6px !important;
+  }
+  #credentials .card-title-row h3,
+  #registration .card-title-row h3 {
+    font-size: 1.02rem !important;
+    line-height: 1.25 !important;
+  }
+  /* Keep licence numbers side-by-side in 2 compact columns on phone */
+  .licence-boxes,
+  .lic-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    margin-bottom: 10px !important;
+  }
+  .lic-box {
+    padding: 9px 10px !important;
+    border-radius: 10px !important;
+  }
+  .lic-box small {
+    font-size: 0.66rem !important;
+    line-height: 1.2 !important;
+    display: block;
+    margin-bottom: 3px;
+  }
+  .lic-box strong {
+    font-size: 0.76rem !important;
+    line-height: 1.25 !important;
+  }
+  /* Compact horizontal key-value meta rows instead of tall vertical stacks */
+  .meta-list,
+  .reg-meta-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+  }
+  .meta-item {
+    display: grid !important;
+    grid-template-columns: 108px 1fr !important;
+    gap: 8px !important;
+    padding: 7px 0 !important;
+    border-bottom: 1px dashed rgba(26, 26, 26, 0.1);
+    align-items: start !important;
+  }
+  .meta-item:last-child {
+    border-bottom: none !important;
+    padding-bottom: 2px !important;
+  }
+  .meta-label {
+    font-size: 0.76rem !important;
+    line-height: 1.3 !important;
+    color: #4b5563 !important;
+  }
+  .meta-value {
+    font-size: 0.81rem !important;
+    line-height: 1.35 !important;
+  }
+  /* Compact pharmacist & doctor profile header */
+  .pharmacist-photo,
+  .comp-photo {
+    width: 72px !important;
+    height: 82px !important;
+    border-radius: 12px !important;
+  }
+  .doc-photo {
+    width: 68px !important;
+    height: 76px !important;
+    border-radius: 12px !important;
+  }
+  /* Swipeable horizontal row for multi-pharmacist roster & clinic doctors (cuts vertical scroll massively) */
+  .pharmacist-roster,
+  .doctors-grid {
+    display: flex !important;
+    flex-direction: row !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none;
+    gap: 12px !important;
+    padding: 4px 4px 10px 0 !important;
+  }
+  .pharmacist-roster::-webkit-scrollbar,
+  .doctors-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .pharmacist-roster > *,
+  .doctors-grid > * {
+    flex: 0 0 min(82vw, 300px) !important;
+    scroll-snap-align: start !important;
+    margin: 0 !important;
   }
 }
 
@@ -667,28 +836,15 @@ canvas {
    SUNWAVES EXACT SMALL PHONE FOOTER & CARDS (max-width: 640px)
    ========================================================= */
 @media (max-width: 640px) {
-  .lic-grid,
-  .licence-boxes,
-  .meta-list,
-  .reg-meta-grid,
   .pricing-kpi-grid,
-  .doctors-grid,
-  .pharmacist-roster,
   .quality-grid {
     grid-template-columns: 1fr !important;
   }
   .pharmacist-profile,
   .competent-flex {
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    gap: 16px !important;
-  }
-  .pharmacist-photo-wrap,
-  .pharmacist-photo,
-  .comp-photo,
-  .doc-photo {
-    width: 112px !important;
-    height: 112px !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 12px !important;
   }
   .roster-card,
   .verify-row {
