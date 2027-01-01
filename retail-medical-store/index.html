@@ -186,7 +186,7 @@
   <!-- Sunwaves Cream Mission Box with Licensed Premises & Registered Pharmacist Details -->
   <section class="mission-video-section" id="credentials">
     <div class="mission-video-box">
-      <div class="mission-video-top" style="margin-bottom:36px;">
+      <div class="mission-video-top" style="margin-bottom:24px;">
         <h2 class="mission-video-heading">
           Licensed Premises &amp;<br>
           <span class="mission-video-mark">Registered Pharmacist.</span>
@@ -245,38 +245,29 @@
         </div>
 
         <!-- Registered Pharmacist Card -->
-        <div class="card" style="background:#ffffff;border:1px solid #e8e4da;box-shadow:0 8px 24px rgba(0,0,0,0.04);">
+        <div class="card" style="background:#ffffff;border:1px solid #e8e4da;box-shadow:0 8px 24px rgba(0,0,0,0.04);display:flex;flex-direction:column;">
           <div class="card-title-row">
             <h3>Appointed Registered Pharmacist</h3>
             <span class="status-pill" style="white-space:nowrap;">On-Duty Supervised</span>
           </div>
 
-          <div class="pharmacist-profile">
-            <div class="pharmacist-photo-wrap">
-              <img id="pharmacistPhotoImg" class="pharmacist-photo" style="border:2.5px solid #ffc700;box-shadow:0 8px 20px rgba(0,0,0,0.08);" alt="Ananya Sharma — Registered Pharmacist" src="./assets/pharmacist-ananya.jpg" />
+          <div style="display:flex;gap:1.15rem;align-items:center;margin-bottom:1rem;">
+            <img id="pharmacistPhotoImg" class="pharmacist-photo" style="width:96px;height:108px;border:2.5px solid #ffc700;box-shadow:0 8px 20px rgba(0,0,0,0.08);margin-bottom:0;flex-shrink:0;" alt="Ananya Sharma — Registered Pharmacist" src="./assets/pharmacist-ananya.jpg" />
+            <div>
+              <strong id="cardPharmacistName" style="font-size:1.18rem;color:#1a1a1a;display:block;line-height:1.25;">Ananya Sharma</strong>
+              <span id="cardPharmacistQual" style="font-size:0.88rem;color:#4b5563;display:block;margin:2px 0 8px;">Bachelor of Pharmacy (B.Pharm)</span>
+              <span class="mono" id="cardPharmacistReg" style="font-size:0.8rem;font-weight:700;background:#fffaeb;border:1px solid #ffc700;padding:3px 9px;border-radius:6px;display:inline-block;">UPPC-REG-094812</span>
             </div>
+          </div>
 
-            <div class="meta-list" style="flex:1;">
-              <div class="meta-item" style="grid-template-columns:130px 1fr;">
-                <span class="meta-label">Pharmacist Name</span>
-                <span class="meta-value" id="cardPharmacistName">Ananya Sharma</span>
-              </div>
-              <div class="meta-item" style="grid-template-columns:130px 1fr;">
-                <span class="meta-label">Qualification</span>
-                <span class="meta-value" id="cardPharmacistQual">Bachelor of Pharmacy (B.Pharm)</span>
-              </div>
-              <div class="meta-item" style="grid-template-columns:130px 1fr;">
-                <span class="meta-label">UPPC Reg. No.</span>
-                <span class="meta-value mono" id="cardPharmacistReg">UPPC-REG-094812</span>
-              </div>
-              <div class="meta-item" style="grid-template-columns:130px 1fr;">
-                <span class="meta-label">State Council</span>
-                <span class="meta-value">Uttar Pradesh Pharmacy Council, Lucknow</span>
-              </div>
-              <div class="meta-item" style="grid-template-columns:130px 1fr;">
-                <span class="meta-label">Supervision Note</span>
-                <span class="meta-value" style="font-size:0.81rem;color:#475569;">All Schedule H &amp; H1 prescription drugs are dispensed strictly under direct supervision with Rule 65 batch/expiry cash memos.</span>
-              </div>
+          <div class="meta-list" style="flex:1;">
+            <div class="meta-item" style="grid-template-columns:135px 1fr;">
+              <span class="meta-label">State Council</span>
+              <span class="meta-value">Uttar Pradesh Pharmacy Council, Lucknow</span>
+            </div>
+            <div class="meta-item" style="grid-template-columns:135px 1fr;">
+              <span class="meta-label">Supervision Note</span>
+              <span class="meta-value" style="font-size:0.84rem;color:#475569;font-weight:500;">Schedule H &amp; H1 prescription drugs are dispensed under direct supervision with Rule 65 batch/expiry cash memos.</span>
             </div>
           </div>
         </div>

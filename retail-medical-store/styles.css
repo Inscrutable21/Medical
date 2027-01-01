@@ -346,7 +346,11 @@ body {
   padding: 36px;
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.06);
 }
-#credentials .credentials-grid > .card:nth-child(1) { background: var(--sw-blue-bg); }
+#credentials .credentials-grid > .card { padding: 26px 28px !important; }
+#credentials .card-title-row { margin-bottom: 0.9rem !important; padding-bottom: 0.65rem !important; }
+#credentials .licence-boxes { margin-bottom: 0.85rem !important; }
+#credentials .meta-item { padding: 0.36rem 0 !important; }
+#credentials .credentials-grid { align-items: stretch; }
 #credentials .credentials-grid > .card:nth-child(2) { background: var(--sw-cream); border: 1px solid #e8e4da; }
 #counter-qr { background: var(--sw-sand); max-width: 100%; padding: 56px 32px; }
 #counter-qr > .card { max-width: 1200px; margin: 0 auto; background: var(--sw-cream); border: 1px solid #e8e4da; }
@@ -544,9 +548,9 @@ tbody tr:hover { background: var(--sw-cream); }
 .sc-visual-box svg { width: 112px; height: 112px; }
 
 /* Sunwaves Mission Video Box (Warm Sand & Cream, Zero Green) */
-.mission-video-section { background: #f0ece4; padding: 56px 32px; }
-.mission-video-box { max-width: 1216px; margin: 0 auto; background: #fffaeb; border: 1px solid #e8e4da; border-radius: 28px; padding: 52px 52px 44px; box-shadow: 0 4px 40px rgba(0, 0, 0, 0.07); }
-.mission-video-top { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; margin-bottom: 32px; }
+.mission-video-section { background: #f0ece4; padding: 40px 32px; }
+.mission-video-box { max-width: 1240px; margin: 0 auto; background: #fffaeb; border: 1px solid #e8e4da; border-radius: 28px; padding: 36px 40px 34px; box-shadow: 0 4px 40px rgba(0, 0, 0, 0.07); }
+.mission-video-top { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; margin-bottom: 24px; }
 .mission-video-heading { font-family: 'DM Sans', Arial, sans-serif; font-size: clamp(1.9rem, 3.6vw, 2.85rem); font-weight: 500; line-height: 1.32; color: #1a1a1a; letter-spacing: -0.64px; margin: 0; }
 .mission-video-mark { background: #ffdd66; color: #1a1a1a; border-radius: 10px; padding: 2px 14px 5px; display: inline-block; margin-top: 6px; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.08); }
 .mission-video-copy { font-size: 1rem; line-height: 1.78; color: #4b5563; margin: 0; }
