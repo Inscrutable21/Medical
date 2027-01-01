@@ -110,7 +110,6 @@
         </div>
         <div style="display:flex;gap:0.65rem;align-items:center;flex-wrap:wrap;">
           <span class="status-pill">UP FSDA &amp; NABH Cold-Chain Audited</span>
-          <button class="btn btn-outline" id="btnEditHospital" type="button" style="padding:7px 14px;font-size:0.8rem;">Edit Hospital Info</button>
         </div>
       </div>
 
@@ -141,8 +140,6 @@
             <span class="status-pill" style="margin-bottom:0.25rem;">Morning Shift (08:00&ndash;16:00)</span>
             <strong style="display:block;color:var(--navy-900);" id="cardChiefPharm">Dr. Siddharth Mishra (Pharm.D)</strong>
             <span class="mono" style="font-size:0.78rem;color:var(--blue-700);display:block;" id="cardChiefReg">UPPC-REG-078310</span>
-            <label for="chiefPhotoInput" style="font-size:0.72rem;color:var(--blue-600);font-weight:700;cursor:pointer;">Update Photo</label>
-            <input type="file" id="chiefPhotoInput" accept="image/*" style="display:none;" />
           </div>
         </div>
 
@@ -267,14 +264,9 @@
             Display this standee prominently at all OPD pharmacy counters, IPD discharge billing desks, and emergency pharmacy windows so patient attendants and UP FSDA inspectors can immediately scan and verify live **PTR vs. PTC** medicine rates.
           </p>
 
-          <div class="form-group" style="max-width:460px;margin-bottom:1.1rem;">
-            <label for="publicUrlInput">Hospital Pharmacy Compliance Portal URL:</label>
-            <input type="url" id="publicUrlInput" class="mono" value="https://pharmacy.sunwaveshospital-up.in" />
-          </div>
 
           <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
             <button class="btn btn-primary" id="btnPrintStandee" type="button">Print OPD / IPD Counter Standee</button>
-            <button class="btn btn-outline" id="btnMarkAudited" type="button">Refresh Weekly Audit Timestamp</button>
           </div>
         </div>
 
@@ -299,47 +291,6 @@
     </div>
   </section>
 
-  <!-- Edit Modal -->
-  <div class="modal-backdrop" id="editModal">
-    <div class="modal" role="dialog" aria-modal="true">
-      <div class="card-title-row">
-        <h3>Update Hospital Pharmacy Credentials</h3>
-        <button class="btn btn-outline" id="btnCloseModal" type="button" style="padding:0.3rem 0.65rem;">&times;</button>
-      </div>
-      <form id="hospitalForm">
-        <div class="form-grid">
-          <div class="form-group full">
-            <label>Hospital Pharmacy Name</label>
-            <input type="text" id="inpHospName" required />
-          </div>
-          <div class="form-group full">
-            <label>Parent Hospital Entity &amp; CEA Registration</label>
-            <input type="text" id="inpEntity" required />
-          </div>
-          <div class="form-group full">
-            <label>Form 20 / Form 21 Licence Numbers</label>
-            <input type="text" id="inpLicences" class="mono" required />
-          </div>
-          <div class="form-group full">
-            <label>Hospital Pharmacy Premises Address</label>
-            <input type="text" id="inpAddress" required />
-          </div>
-          <div class="form-group">
-            <label>Chief Pharmacist Name</label>
-            <input type="text" id="inpChiefPharm" required />
-          </div>
-          <div class="form-group">
-            <label>Chief Pharmacist UPPC Reg. No.</label>
-            <input type="text" id="inpChiefReg" class="mono" required />
-          </div>
-        </div>
-        <div style="display:flex;justify-content:flex-end;gap:0.65rem;">
-          <button type="button" class="btn btn-outline" id="btnCancelModal">Cancel</button>
-          <button type="submit" class="btn btn-primary">Save Disclosures</button>
-        </div>
-      </form>
-    </div>
-  </div>
 
   <footer class="footer">
     <div class="footer-inner">

@@ -240,3 +240,17 @@ tbody tr:hover { background: var(--sw-cream); }
   .mission-video-top { grid-template-columns: 1fr; gap: 20px; }
   .mission-video-wrap video { height: 260px; }
 }
+
+/* Crisp Bold Boxed Status Badges */
+.status-pill {
+  border-radius: 8px !important;
+  font-weight: 800 !important;
+  font-size: 0.76rem !important;
+  padding: 6px 13px !important;
+  border: 1.5px solid #1a1a1a !important;
+  box-shadow: 0 2px 0 rgba(26, 26, 26, 0.14) !important;
+  letter-spacing: 0.01em;
+}
+.status-pill.warn { border-color: #d65b00 !important; }
+.status-pill.danger { border-color: #b8007a !important; }
+.status-pill.info { border-color: #0b5ed7 !important; }

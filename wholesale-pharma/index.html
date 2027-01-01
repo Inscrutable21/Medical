@@ -152,7 +152,6 @@
             <p class="sc-card__desc">Review active batch numbers, expiry dates, HSN/GST slabs, official PTR rates, and printed MRP to cross-audit hospital pharmacy invoices.</p>
             <div class="sc-card__actions">
               <a class="sc-link" href="./catalogue.html">Open Batch Table &rarr;</a>
-              <a class="sc-link sc-link--sec" href="./sample-catalogue.csv" download="wholesale-batch-ptr-sample.csv">Sample CSV</a>
             </div>
           </div>
           <div class="sc-card__visual">
@@ -192,7 +191,6 @@
           <h3>Wholesale Drug Licences &amp; Cold-Chain Warehouse</h3>
           <div style="display:flex;gap:0.55rem;align-items:center;flex-wrap:wrap;">
             <span class="status-pill">Pure B2B Licence (No Retail Counter)</span>
-            <button class="btn btn-outline" id="btnEditWholesale" type="button" style="padding:6px 13px;font-size:0.78rem;">Edit Firm Info</button>
           </div>
         </div>
 
@@ -224,8 +222,6 @@
         <div class="competent-flex">
           <div style="text-align:center;">
             <img id="compPhotoImg" class="comp-photo" style="border:2px solid #ffc700;box-shadow:0 6px 16px rgba(0,0,0,0.08);" alt="Mahendra Kumar Nigam — Competent Person" src="./assets/competent-mahendra.jpg" />
-            <label for="compPhotoInput" style="display:block;margin-top:0.35rem;font-size:0.72rem;font-weight:700;color:var(--blue-600);cursor:pointer;">Update Photo</label>
-            <input type="file" id="compPhotoInput" accept="image/*" style="display:none;" />
           </div>
           <div style="font-size:0.87rem;display:grid;gap:0.45rem;">
             <div><strong>Name:</strong> <span id="cardCompetent">Mahendra Kumar Nigam</span></div>
@@ -321,10 +317,6 @@
             Print this verification plaque for your wholesale dispatch counter or embed the QR link on B2B invoices so hospital pharmacies and UP FSDA Drug Inspectors can verify your Form 20B/21B credentials and official PTR catalogue.
           </p>
 
-          <div class="form-group" style="max-width:460px;margin-bottom:1.1rem;">
-            <label for="publicUrlInput">Wholesale Compliance Catalogue URL:</label>
-            <input type="url" id="publicUrlInput" class="mono" value="https://b2b.sunwavespharma-up.in" />
-          </div>
 
           <button class="btn btn-primary" id="btnPrintStandee" type="button">Print Warehouse Licence QR Plaque</button>
         </div>
@@ -350,47 +342,6 @@
     </div>
   </section>
 
-  <!-- Edit Modal -->
-  <div class="modal-backdrop" id="editModal">
-    <div class="modal" role="dialog" aria-modal="true">
-      <div class="card-title-row">
-        <h3>Update Wholesale Firm Credentials</h3>
-        <button class="btn btn-outline" id="btnCloseModal" type="button" style="padding:0.3rem 0.65rem;">&times;</button>
-      </div>
-      <form id="wholesaleForm">
-        <div class="form-grid">
-          <div class="form-group full">
-            <label>Wholesale Firm Name</label>
-            <input type="text" id="inpFirmName" required />
-          </div>
-          <div class="form-group">
-            <label>Form 20B Licence No.</label>
-            <input type="text" id="inp20B" class="mono" required />
-          </div>
-          <div class="form-group">
-            <label>Form 21B Licence No.</label>
-            <input type="text" id="inp21B" class="mono" required />
-          </div>
-          <div class="form-group">
-            <label>GSTIN</label>
-            <input type="text" id="inpGstin" class="mono" required />
-          </div>
-          <div class="form-group">
-            <label>Competent Person Name</label>
-            <input type="text" id="inpCompetent" required />
-          </div>
-          <div class="form-group full">
-            <label>Warehouse Premises Address</label>
-            <input type="text" id="inpAddress" required />
-          </div>
-        </div>
-        <div style="display:flex;justify-content:flex-end;gap:0.65rem;">
-          <button type="button" class="btn btn-outline" id="btnCancelModal">Cancel</button>
-          <button type="submit" class="btn btn-primary">Save Wholesale Profile</button>
-        </div>
-      </form>
-    </div>
-  </div>
 
   <footer class="footer">
     <div class="footer-inner">
