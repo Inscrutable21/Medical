@@ -104,7 +104,7 @@
   });
 
   // 5. Table & Standee Subtle Lift
-  gsap.utils.toArray(".table-wrap, .printable-standee").forEach(function (el) {
+  gsap.utils.toArray(".table-wrap").forEach(function (el) {
     gsap.from(el, {
       y: 24,
       opacity: 0,

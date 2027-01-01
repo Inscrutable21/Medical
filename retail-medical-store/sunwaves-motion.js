@@ -88,8 +88,8 @@
     });
   });
 
-  // 4. Table & Standee Subtle Lift
-  gsap.utils.toArray(".table-wrap, .printable-standee").forEach(function (el) {
+  // 4. Table Subtle Lift (keep QR standee immediately visible for instant load)
+  gsap.utils.toArray(".table-wrap").forEach(function (el) {
     gsap.from(el, {
       y: 24,
       opacity: 0,
