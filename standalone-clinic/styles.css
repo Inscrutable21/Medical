@@ -288,3 +288,38 @@ tbody tr:hover { background: var(--sw-cream); }
   .sc-card__text { padding: 32px 24px 24px !important; }
   .sc-card__visual { padding: 0 22px 24px !important; height: 260px !important; }
 }
+
+/* Exact Sunwaves Pharma 4-Column Yellow Footer (#FFDD66, Zero Green) */
+.site-footer { background: #ffdd66; color: #1a1a1a; font-family: 'DM Sans', Arial, sans-serif; margin-top: 0; }
+.sf-inner { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 52px; padding: 68px 48px 48px; max-width: 1280px; margin: 0 auto; }
+.sf-brand { display: flex; flex-direction: column; gap: 18px; }
+.sf-logo-row { display: flex; align-items: center; gap: 10px; }
+.sf-brand-name { font-size: 1.32rem; font-weight: 700; color: #111111; letter-spacing: -0.3px; }
+.sf-tagline { font-size: 0.9rem; line-height: 1.7; color: rgba(26, 26, 26, 0.76); max-width: 290px; margin: 0; }
+.sf-social { display: flex; gap: 10px; margin-top: 4px; }
+.sf-social a { width: 38px; height: 38px; border-radius: 50%; background: rgba(26, 26, 26, 0.12); color: #1a1a1a; display: grid; place-items: center; text-decoration: none; font-weight: 800; font-size: 0.82rem; transition: background 0.2s, color 0.2s, transform 0.15s; }
+.sf-social a:hover { background: #1a1a1a; color: #ffdd66; transform: translateY(-2px); }
+.sf-col-title { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: rgba(26, 26, 26, 0.56); padding-bottom: 12px; border-bottom: 1.5px solid rgba(26, 26, 26, 0.15); margin: 0 0 16px; }
+.sf-links { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.sf-links a { color: #1a1a1a; text-decoration: none; font-size: 0.92rem; font-weight: 500; transition: opacity 0.2s; }
+.sf-links a:hover { opacity: 0.65; }
+.sf-address { font-style: normal; font-size: 0.9rem; line-height: 1.78; color: rgba(26, 26, 26, 0.82); }
+.sf-chip { display: inline-block; margin-top: 12px; font-size: 0.82rem; font-weight: 700; color: #1a1a1a; background: rgba(26, 26, 26, 0.08); border: 1.5px solid rgba(26, 26, 26, 0.22); padding: 4px 10px; border-radius: 7px; }
+.sf-contact { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; font-size: 0.9rem; }
+.sf-contact li { display: flex; align-items: center; gap: 9px; }
+.sf-contact a { color: #1a1a1a; text-decoration: none; font-weight: 500; }
+.sf-contact a:hover { text-decoration: underline; }
+.sf-badge { display: inline-flex; align-items: center; gap: 7px; margin-top: 16px; font-size: 0.78rem; font-weight: 700; background: rgba(26, 26, 26, 0.08); border: 1.5px solid rgba(26, 26, 26, 0.2); border-radius: 999px; padding: 6px 14px; width: fit-content; }
+.sf-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 20px 48px; border-top: 1.5px solid rgba(26, 26, 26, 0.15); max-width: 1280px; margin: 0 auto; font-size: 0.8rem; color: rgba(26, 26, 26, 0.62); }
+.sf-legal { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.sf-legal a { color: rgba(26, 26, 26, 0.72); text-decoration: none; }
+.sf-legal a:hover { color: #111111; }
+@media (max-width: 960px) {
+  .sf-inner { grid-template-columns: 1fr 1fr; padding: 52px 28px 36px; gap: 36px; }
+  .sf-brand { grid-column: 1 / -1; }
+  .sf-bottom { padding: 18px 28px; }
+}
+@media (max-width: 600px) {
+  .sf-inner { grid-template-columns: 1fr; padding: 44px 20px 32px; gap: 28px; }
+  .sf-bottom { flex-direction: column; text-align: center; padding: 18px 20px; }
+}
