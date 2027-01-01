@@ -132,31 +132,12 @@
   }
 
   function initResponsiveTables() {
-    document.querySelectorAll('.table-wrap table').forEach(function (table) {
-      var ths = Array.prototype.slice.call(table.querySelectorAll('thead th'));
-      if (!ths.length) return;
-      var labels = ths.map(function (th) {
-        return th.textContent.replace(/\s+/g, ' ').trim();
-      });
-
-      function applyLabels() {
-        table.querySelectorAll('tbody tr').forEach(function (tr) {
-          Array.prototype.slice.call(tr.children).forEach(function (td, i) {
-            if (td.hasAttribute('colspan')) return;
-            if (labels[i] && td.getAttribute('data-label') !== labels[i]) {
-              td.setAttribute('data-label', labels[i]);
-            }
-          });
-        });
-      }
-
-      applyLabels();
-
-      var tbody = table.querySelector('tbody');
-      if (tbody && typeof MutationObserver !== 'undefined') {
-        var obs = new MutationObserver(applyLabels);
-        obs.observe(tbody, { childList: true });
-      }
+    document.querySelectorAll('.table-wrap').forEach(function (wrap) {
+      if (wrap.previousElementSibling && wrap.previousElementSibling.classList.contains('table-scroll-hint')) return;
+      var hint = document.createElement('div');
+      hint.className = 'table-scroll-hint';
+      hint.textContent = 'Swipe table horizontally to view all columns \u2192';
+      wrap.parentNode.insertBefore(hint, wrap);
     });
   }
 
