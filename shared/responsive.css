@@ -24,6 +24,35 @@ canvas {
   word-break: break-word;
 }
 
+/* Unified Centered Top Yellow Announcement Bar (matches root hub across all portals) */
+.compliance-strip {
+  background-color: #ffc700 !important;
+  min-height: 50px !important;
+  padding: 10px 20px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.compliance-strip h5 {
+  text-align: center;
+  font-weight: 500;
+  font-size: clamp(0.84rem, 1.8vw, 1.05rem);
+  color: #111111;
+  line-height: 1.45;
+  margin: 0;
+  max-width: 1200px;
+}
+.compliance-strip h5 > span {
+  color: #000000;
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 3px 11px;
+  display: inline-block;
+  margin: 0 5px 0 0;
+  font-weight: 700;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
 /* Scroll offset for sticky navbar */
 #hero,
 #who-we-are,
